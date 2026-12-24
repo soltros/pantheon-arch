@@ -1,0 +1,41 @@
+# Maintainer: Maxime Gauduin <alucryd@archlinux.org>
+
+pkgname=switchboard-plug-applications
+pkgver=8.3.1
+pkgrel=1
+pkgdesc='Switchboard Applications Plug'
+arch=(x86_64)
+url=https://github.com/elementary/switchboard-plug-applications
+license=(GPL-3.0-only)
+groups=(pantheon)
+depends=(
+  flatpak
+  glib2
+  glibc
+  gtk4
+  hicolor-icon-theme
+  libadwaita-1.so
+  libgee
+  libgranite-7.so
+  libswitchboard-3.so
+)
+makedepends=(
+  git
+  meson
+  vala
+)
+source=(
+  switchboard-plug-applications::git+https://github.com/elementary/settings-applications.git#tag=${pkgver}
+)
+b2sums=('SKIP')
+
+build() {
+  arch-meson switchboard-plug-applications build
+  ninja -C build
+}
+
+package() {
+  DESTDIR="${pkgdir}" ninja -C build install
+}
+
+# vim: ts=2 sw=2 et:

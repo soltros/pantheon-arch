@@ -1,0 +1,33 @@
+# Maintainer: Maxime Gauduin <alucryd@archlinux.org>
+
+pkgname=contractor
+pkgver=9.0.0
+pkgrel=1
+pkgdesc='A desktop-wide extension service'
+arch=(x86_64)
+url=https://github.com/elementary/contractor
+license=(GPL-3.0-or-later)
+groups=(pantheon)
+depends=(
+  glib2
+  glibc
+  libgee
+)
+makedepends=(
+  git
+  meson
+  vala
+)
+source=(git+https://github.com/elementary/contractor.git#tag=${pkgver})
+b2sums=('ffbb4a1d0d738c7a6f70db3613fee3fb982c2bd3427d7d6ac5df6adce5cfafa8abd58755a8c92e7f5ed4097bbe30b9ae0caf900206980716cdab355774aa1e3f')
+
+build() {
+  arch-meson contractor build
+  ninja -C build
+}
+
+package() {
+  DESTDIR="${pkgdir}" ninja -C build install
+}
+
+# vim: ts=2 sw=2 et:

@@ -1,0 +1,37 @@
+# Maintainer: Maxime Gauduin <alucryd@archlinux.org>
+
+pkgname=pantheon-wayland
+pkgver=9.0.0
+pkgrel=1
+pkgdesc='Wayland integration library to the Pantheon Desktop'
+arch=(x86_64)
+url=https://github.com/elementary/pantheon-wayland
+license=(LGPL-3.0-only)
+groups=(pantheon)
+depends=(
+  glib2
+  glibc
+  gtk4
+  wayland
+)
+makedepends=(
+  git
+  gobject-introspection
+  meson
+  vala
+)
+source=(
+  pantheon-wayland::git+https://github.com/elementary/pantheon-wayland.git#tag=${pkgver}
+)
+b2sums=('SKIP')
+
+build() {
+  arch-meson pantheon-wayland build
+  ninja -C build
+}
+
+package() {
+  DESTDIR="${pkgdir}" ninja -C build install
+}
+
+# vim: ts=2 sw=2 et:

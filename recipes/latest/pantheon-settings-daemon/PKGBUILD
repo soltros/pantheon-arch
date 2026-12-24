@@ -1,0 +1,47 @@
+# Maintainer: Maxime Gauduin <alucryd@archlinux.org>
+
+pkgname=pantheon-settings-daemon
+pkgver=9.1.0
+pkgrel=1
+pkgdesc='Manage settings and background tasks for Pantheon'
+arch=(x86_64)
+url=https://github.com/elementary/settings-daemon
+license=(GPL-3.0-only)
+groups=(pantheon)
+depends=(
+  accountsservice
+  dconf
+  fwupd
+  gdk-pixbuf2
+  geoclue
+  glib2
+  glibc
+  gnome-settings-daemon
+  gsettings-desktop-schemas
+  gtk4
+  libgexiv2
+  libpackagekit-glib2.so
+)
+makedepends=(
+  git
+  granite7
+  meson
+  vala
+)
+source=(
+  pantheon-settings-daemon::git+https://github.com/elementary/settings-daemon.git#tag=${pkgver}
+)
+b2sums=('SKIP')
+
+
+build() {
+  arch-meson pantheon-settings-daemon build \
+    -Dubuntu_drivers=false
+  ninja -C build
+}
+
+package() {
+  DESTDIR="${pkgdir}" ninja -C build install
+}
+
+# vim: ts=2 sw=2 et:

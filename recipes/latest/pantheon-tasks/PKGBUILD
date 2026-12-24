@@ -1,0 +1,50 @@
+# Maintainer: Maxime Gauduin <alucryd@archlinux.org>
+
+pkgname=pantheon-tasks
+pkgver=8.0.0
+pkgrel=1
+pkgdesc='The Pantheon tasks'
+arch=(x86_64)
+url=https://github.com/elementary/tasks
+license=(GPL-3.0-or-later)
+groups=(pantheon)
+depends=(
+  dconf
+  geoclue
+  geocode-glib-2
+  glib2
+  glibc
+  gtk4
+  hicolor-icon-theme
+  json-glib
+  libadwaita-1.so
+  libecal-2.0.so
+  libedataserver-1.2.so
+  libgee
+  libgranite-7.so
+  libical
+  libportal
+  libportal-gtk4
+  libshumate-1.0.so
+)
+makedepends=(
+  git
+  meson
+  vala
+)
+source=(
+  pantheon-tasks::git+https://github.com/elementary/tasks.git#tag=${pkgver}
+)
+b2sums=('SKIP')
+
+
+build() {
+  arch-meson pantheon-tasks build
+  meson compile -C build
+}
+
+package() {
+  DESTDIR="${pkgdir}" meson install -C build
+}
+
+# vim: ts=2 sw=2 et:

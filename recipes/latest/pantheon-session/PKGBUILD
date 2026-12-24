@@ -1,0 +1,64 @@
+# Maintainer: Maxime Gauduin <alucryd@archlinux.org>
+# Contributor: Helder Bertoldo <helder.bertoldo@gmail.com>
+
+pkgname=pantheon-session
+pkgver=9.1.0
+pkgrel=1
+pkgdesc='Session settings for Pantheon'
+arch=(any)
+url=https://github.com/elementary/session-settings
+license=(GPL-3.0-only)
+groups=(pantheon)
+depends=(
+  elementary-icon-theme
+  elementary-wallpapers
+  gala
+  gnome-session
+  gnome-settings-daemon
+  gtk-theme-elementary
+  inter-font
+  pantheon-applications-menu
+  pantheon-default-settings
+  pantheon-dock
+  pantheon-files
+  pantheon-notifications
+  pantheon-polkit-agent
+  pantheon-quick-settings
+  pantheon-settings-daemon
+  sound-theme-elementary
+  ttf-opensans
+  ttf-roboto-mono
+  wingpanel
+  xdg-desktop-portal-gtk
+  xdg-desktop-portal-pantheon
+)
+makedepends=(
+  git
+  meson
+)
+optdepends=(
+  'gnome-keyring: Secrets service backend'
+  'orca: Screen reader'
+  'xdg-user-dirs-gtk: Manage user directories'
+)
+source=(
+  pantheon-session-settings::git+https://github.com/elementary/session-settings.git#tag=${pkgver}
+)
+b2sums=('SKIP')
+
+
+prepare() {
+  cd pantheon-session-settings
+  sed -i 's/^Name=Secure Session$/Name=Pantheon/' wayland-sessions/pantheon-wayland.desktop.in
+}
+
+build() {
+  arch-meson pantheon-session-settings build
+  ninja -C build
+}
+
+package() {
+  DESTDIR="${pkgdir}" ninja -C build install
+}
+
+# vim: ts=2 sw=2 et:

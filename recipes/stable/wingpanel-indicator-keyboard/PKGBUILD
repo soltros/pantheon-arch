@@ -1,0 +1,43 @@
+# Maintainer: Maxime Gauduin <alucryd@archlinux.org>
+
+pkgname=wingpanel-indicator-keyboard
+pkgver=2.4.2
+pkgrel=4
+pkgdesc='Wingpanel Keyboard Indicator'
+arch=(x86_64)
+url=https://github.com/elementary/wingpanel-indicator-keyboard
+license=(GPL-3.0-only)
+groups=(pantheon)
+depends=(
+  dconf
+  glibc
+  glib2
+  granite7
+  gtk4
+  libibus
+  libxml2
+  wingpanel
+)
+makedepends=(
+  git
+  meson
+  vala
+)
+source=(git+https://github.com/elementary/wingpanel-indicator-keyboard.git#tag=${pkgver})
+b2sums=('a59ac3de2db9311352ccc8079e0aa8616719f733986361b9fcee0133a3b7dde81484fffc3206b2be5a60e6db443a79fbbff842dd49e2c4012490b503c792e2fe')
+
+prepare() {
+  cd wingpanel-indicator-keyboard
+
+  # Update for GTK4 port
+  git cherry-pick -n 2.4.2..f0403d0e9d278f873d704af3ce4d608044d4cca2
+}
+
+build() {
+  arch-meson wingpanel-indicator-keyboard build
+  ninja -C build
+}
+
+package() {
+  DESTDIR="${pkgdir}" ninja -C build install
+}

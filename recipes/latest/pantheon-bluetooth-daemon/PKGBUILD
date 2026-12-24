@@ -1,0 +1,39 @@
+# Maintainer: Maxime Gauduin <alucryd@archlinux.org>
+
+pkgname=pantheon-bluetooth-daemon
+pkgver=8.0.0
+pkgrel=1
+pkgdesc='Send and receive files via Bluetooth for Pantheon'
+arch=(x86_64)
+url=https://github.com/elementary/bluetooth-daemon
+license=(GPL-3.0-or-later)
+groups=(pantheon)
+depends=(
+  bluez
+  dconf
+  glib2
+  glibc
+  granite7
+  gtk4
+  libgee
+  hicolor-icon-theme
+)
+makedepends=(
+  git
+  meson
+  vala
+)
+source=(
+  pantheon-bluetooth-daemon::git+https://github.com/elementary/bluetooth-daemon.git#tag=${pkgver}
+)
+b2sums=('SKIP')
+
+
+build() {
+  arch-meson pantheon-bluetooth-daemon build
+  meson compile -C build
+}
+
+package() {
+  meson install -C build --destdir "$pkgdir"
+}

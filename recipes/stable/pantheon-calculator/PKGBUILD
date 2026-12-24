@@ -1,0 +1,39 @@
+# Maintainer: Maxime Gauduin <alucryd@archlinux.org>
+
+pkgname=pantheon-calculator
+pkgver=9.0.0
+pkgrel=2
+pkgdesc='The Pantheon Calculator'
+arch=(x86_64)
+url=https://github.com/elementary/calculator
+license=(GPL-3.0-only)
+groups=(pantheon)
+depends=(
+  dconf
+  elementary-icon-theme
+  glib2
+  glibc
+  gtk-theme-elementary
+  gtk4
+  hicolor-icon-theme
+  libgranite-7.so
+)
+makedepends=(
+  git
+  intltool
+  meson
+  vala
+)
+source=(pantheon-calculator::git+https://github.com/elementary/calculator.git#tag=${pkgver})
+b2sums=('47ea190958b4a1c25524947c075a33a9d5f281b535745fcc708522c0ec63fdc598e1a9ca264d64a1ff2a614fa1fb221dd99196de5ed4bceaa9f376f140dfba61')
+
+build() {
+  arch-meson pantheon-calculator build
+  ninja -C build
+}
+
+package() {
+  DESTDIR="${pkgdir}" ninja -C build install
+}
+
+# vim: ts=2 sw=2 et:

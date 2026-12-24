@@ -1,0 +1,44 @@
+# Maintainer: Maxime Gauduin <alucryd@archlinux.org>
+
+pkgname=xdg-desktop-portal-pantheon
+pkgver=9.0.0
+pkgrel=1
+pkgdesc='Backend implementation for xdg-desktop-portal on Pantheon'
+arch=(x86_64)
+url=https://github.com/elementary/portals
+license=(GPL-3.0-or-later)
+groups=(pantheon)
+depends=(
+  accountsservice
+  dconf
+  glib2
+  glibc
+  granite7
+  gtk4
+  libadwaita
+  libgee
+  libx11
+  pango
+  pantheon-wayland
+  xdg-desktop-portal
+)
+makedepends=(
+  git
+  meson
+  vala
+)
+provides=(xdg-desktop-portal-impl)
+source=(
+  xdg-desktop-portal-pantheon::git+https://github.com/elementary/portals.git#tag=${pkgver}
+)
+b2sums=('SKIP')
+
+
+build() {
+  arch-meson xdg-desktop-portal-pantheon build
+  meson compile -C build
+}
+
+package() {
+  meson install -C build --destdir "${pkgdir}"
+}

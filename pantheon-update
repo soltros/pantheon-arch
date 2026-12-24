@@ -1,0 +1,549 @@
+#!/usr/bin/env python3
+"""Build-first source updater for elementary OS Pantheon on Arch Linux.
+
+Builds Arch packages from pinned upstream source recipes, all in a staging
+area, and only then installs them with pacman. Keeps cached previous packages
+so the last apply can be rolled back.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+MANIFEST_FILE = ROOT / "manifest.json"
+TRACKS = ("upstream", "arch")
+DEFAULT_STATE = Path(
+    os.environ.get("PANTHEON_UPDATE_STATE", Path.home() / ".local/share/pantheon-update")
+).expanduser()
+
+
+def die(msg: str) -> None:
+    print(f"error: {msg}", file=sys.stderr)
+    raise SystemExit(1)
+
+
+def info(msg: str = "") -> None:
+    print(msg, flush=True)
+
+
+def is_root() -> bool:
+    return os.geteuid() == 0
+
+
+def sudo_prefix() -> list[str]:
+    return [] if is_root() else ["sudo"]
+
+
+def load_manifest() -> dict:
+    return json.loads(MANIFEST_FILE.read_text())
+
+
+def save_manifest(manifest: dict) -> None:
+    MANIFEST_FILE.write_text(json.dumps(manifest, indent=1) + "\n")
+
+
+def strip_dep(dep: str) -> str:
+    return re.split(r"[<>=]", dep, maxsplit=1)[0].strip()
+
+
+def vercmp(a: str, b: str) -> int:
+    r = subprocess.run(["vercmp", a, b], capture_output=True, text=True)
+    if r.returncode != 0:
+        die(f"vercmp failed for {a!r} / {b!r}: {r.stderr.strip()}")
+    return int(r.stdout.strip())
+
+
+def recipe_dir(pkg: str, track: str) -> Path:
+    if track == "upstream":
+        d = ROOT / "recipes" / "latest" / pkg
+        if (d / "PKGBUILD").is_file():
+            return d
+    d = ROOT / "recipes" / "stable" / pkg
+    if not (d / "PKGBUILD").is_file():
+        die(f"no recipe for {pkg!r} ({track})")
+    return d
+
+
+def read_recipe(pkg: str, track: str) -> dict:
+    d = recipe_dir(pkg, track)
+    script = r'''
+source "$1" || exit 1
+printf 'pkgver\t%s\n' "$pkgver"
+printf 'pkgrel\t%s\n' "$pkgrel"
+printf 'epoch\t%s\n' "${epoch:-}"
+printf 'pkgname\t%s\n' "${pkgbase:-$pkgname}"
+printf 'pkgdesc\t%s\n' "${pkgdesc:-}"
+for v in "${depends[@]}"; do printf 'depends\t%s\n' "$v"; done
+for v in "${makedepends[@]}"; do printf 'makedepends\t%s\n' "$v"; done
+for v in "${provides[@]}"; do printf 'provides\t%s\n' "$v"; done
+'''
+    r = subprocess.run(
+        ["bash", "-c", script, "bash", str(d / "PKGBUILD")],
+        capture_output=True, text=True, cwd=d,
+    )
+    if r.returncode != 0:
+        die(f"cannot read recipe {d}/PKGBUILD: {r.stderr.strip()}")
+    meta = {"depends": [], "makedepends": [], "provides": [], "epoch": "", "pkgname": pkg}
+    for line in r.stdout.splitlines():
+        if "\t" not in line:
+            continue
+        k, v = line.split("\t", 1)
+        if k in ("depends", "makedepends", "provides"):
+            meta[k].append(v)
+        else:
+            meta[k] = v
+    epoch = meta["epoch"]
+    version = f"{meta['pkgver']}-{meta['pkgrel']}"
+    if epoch and epoch != "0":
+        version = f"{epoch}:{version}"
+    meta["version"] = version
+    return meta
+
+
+def load_metas(track: str, manifest: dict, packages: list[str] | None = None) -> dict:
+    names = packages if packages is not None else sorted(manifest)
+    return {p: read_recipe(p, track) for p in names}
+
+
+def provider_map(metas: dict) -> dict:
+    providers = {}
+    for p, m in metas.items():
+        providers[p] = p
+        for prov in m["provides"]:
+            providers.setdefault(strip_dep(prov), p)
+    return providers
+
+
+def topo_order(metas: dict, subset: set[str]) -> list[str]:
+    providers = provider_map(metas)
+    deps: dict[str, set[str]] = {}
+    for p, m in metas.items():
+        s = set()
+        for d in m["depends"] + m["makedepends"]:
+            owner = providers.get(strip_dep(d))
+            if owner and owner != p:
+                s.add(owner)
+        deps[p] = s
+    remaining = set(metas)
+    order: list[str] = []
+    while remaining:
+        ready = sorted(p for p in remaining if not (deps[p] & remaining))
+        if not ready:
+            stuck = ", ".join(sorted(remaining))
+            die(f"dependency cycle among: {stuck}")
+        for p in ready:
+            remaining.remove(p)
+            order.append(p)
+    return [p for p in order if p in subset]
+
+
+def installed_packages() -> dict:
+    r = subprocess.run(["pacman", "-Q"], capture_output=True, text=True)
+    if r.returncode != 0:
+        die(f"pacman -Q failed: {r.stderr.strip()}")
+    out = {}
+    for line in r.stdout.splitlines():
+        parts = line.split()
+        if len(parts) >= 2:
+            out[parts[0]] = parts[1]
+    return out
+
+
+def select_targets(args, command: str, manifest: dict, installed: dict) -> list[str]:
+    if command == "install" and not any(p in installed for p in manifest):
+        die("no Pantheon packages installed yet; run `pantheon-update bootstrap` first, then update/install")
+    if getattr(args, "only", None):
+        names = [x.strip() for x in args.only.split(",") if x.strip()]
+        unknown = [x for x in names if x not in manifest]
+        if unknown:
+            die(f"unknown package(s): {', '.join(unknown)}")
+        return names
+    if getattr(args, "all", False) or command == "install":
+        return sorted(manifest)
+    targets = [p for p in sorted(manifest) if p in installed]
+    if not targets:
+        die("no Pantheon packages installed; run `pantheon-update bootstrap` first")
+    return targets
+
+
+def ensure_external_deps(meta: dict, providers: dict) -> None:
+    deps = []
+    for d in meta["depends"] + meta["makedepends"]:
+        if strip_dep(d) in providers:
+            continue
+        deps.append(d)
+    if not deps:
+        return
+    r = subprocess.run(["pacman", "-T", *deps], capture_output=True, text=True)
+    if r.returncode == 0:
+        return
+    missing = [line.strip() for line in r.stdout.splitlines() if line.strip()] or deps
+    info(f"  installing dependencies: {' '.join(missing)}")
+    subprocess.run(
+        sudo_prefix() + ["pacman", "-S", "--noconfirm", "--needed", "--asdeps", *missing],
+        check=True,
+    )
+
+
+def build_one(pkg: str, meta: dict, track: str, state: Path, index: int, total: int,
+              skip_deps: bool, providers: dict) -> dict:
+    info(f"[{index}/{total}] building {pkg} {meta['version']} ...")
+    if not skip_deps:
+        ensure_external_deps(meta, providers)
+    work = state / "work" / track / pkg
+    if work.exists():
+        shutil.rmtree(work)
+    work.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(recipe_dir(pkg, track), work, ignore=shutil.ignore_patterns(".git"))
+    repo = state / "repo"
+    sources = state / "sources"
+    logs = state / "logs" / track
+    repo.mkdir(parents=True, exist_ok=True)
+    sources.mkdir(parents=True, exist_ok=True)
+    logs.mkdir(parents=True, exist_ok=True)
+    logfile = logs / f"{pkg}.log"
+    for old in repo.glob(f"{pkg}-{meta['version']}-*.pkg.tar.*"):
+        try:
+            old.unlink()
+        except OSError:
+            pass
+    env = os.environ.copy()
+    env["PKGDEST"] = str(repo)
+    env["SRCDEST"] = str(sources)
+    cmd = ["makepkg", "--noconfirm", "--cleanbuild", "--nodeps", "--nocheck", "--force"]
+    with logfile.open("w") as log:
+        r = subprocess.run(cmd, cwd=work, env=env, stdout=log, stderr=subprocess.STDOUT)
+    if r.returncode != 0:
+        tail = logfile.read_text(errors="replace").splitlines()[-35:]
+        info("\n".join("  " + line for line in tail))
+        die(f"build failed for {pkg}; system was not modified (log: {logfile})")
+    files = sorted(
+        p for p in repo.glob(f"{pkg}-{meta['version']}-*.pkg.tar.*")
+        if not p.name.endswith(".sig")
+    )
+    if not files:
+        die(f"build finished but no package file found for {pkg} {meta['version']}")
+    pkgfile = max(files, key=lambda p: p.stat().st_mtime)
+    info(f"  ok: {pkgfile.name}")
+    return {"name": pkg, "version": meta["version"], "file": str(pkgfile)}
+
+
+def do_build(args, command: str) -> list[dict]:
+    if is_root():
+        die("build as a normal user, not root (makepkg refuses root); sudo is used only for pacman")
+    manifest = load_manifest()
+    installed = installed_packages()
+    targets = select_targets(args, command, manifest, installed)
+    metas = load_metas(args.track, manifest)
+    providers = provider_map(metas)
+    dirty = []
+    for p in targets:
+        meta = metas[p]
+        inst = installed.get(p)
+        if args.force or inst is None or vercmp(meta["version"], inst) > 0:
+            dirty.append(p)
+        elif vercmp(meta["version"], inst) < 0:
+            info(f"note: skipping {p}: recipe {meta['version']} is older than installed {inst}")
+    if not dirty:
+        info("Everything is up to date.")
+        return []
+    ordered = topo_order(metas, set(dirty))
+    info(f"Track: {args.track}; {len(ordered)} package(s) to build from source")
+    if getattr(args, "dry_run", False):
+        info("Build order: " + " ".join(ordered))
+        return []
+    state = Path(args.state).expanduser()
+    records = []
+    for i, p in enumerate(ordered, 1):
+        rec = build_one(p, metas[p], args.track, state, i, len(ordered),
+                        getattr(args, "skip_deps", False), providers)
+        rec["previous"] = installed.get(p)
+        records.append(rec)
+    state.mkdir(parents=True, exist_ok=True)
+    last = {
+        "time": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        "track": args.track,
+        "state": str(state),
+        "packages": records,
+    }
+    (state / "last-build.json").write_text(json.dumps(last, indent=2) + "\n")
+    info(f"Built {len(records)} package(s) into {state / 'repo'} (system untouched)")
+    return records
+
+
+def do_apply(records: list[dict], state: Path) -> None:
+    if not records:
+        info("Nothing to apply.")
+        return
+    files = []
+    for r in records:
+        f = Path(r["file"])
+        if not f.is_file():
+            die(f"built package missing: {f}")
+        files.append(f)
+    cache = Path("/var/cache/pacman/pkg")
+    ts = time.strftime("%Y%m%d-%H%M%S")
+    snap = state / "rollback" / ts
+    snap_pkgs = snap / "pkgs"
+    snap_pkgs.mkdir(parents=True, exist_ok=False)
+    snap_packages = []
+    for r in records:
+        prev = r.get("previous")
+        old_file = None
+        if prev:
+            candidates = [
+                m for m in cache.glob(f"{r['name']}-{prev}-*.pkg.tar.*")
+                if not m.name.endswith(".sig")
+            ]
+            if candidates:
+                src = max(candidates, key=lambda m: m.stat().st_mtime)
+                dst = snap_pkgs / src.name
+                shutil.copy2(src, dst)
+                old_file = str(dst)
+        snap_packages.append({
+            "name": r["name"],
+            "previous": prev,
+            "old_file": old_file,
+            "new_version": r["version"],
+            "new_file": r["file"],
+        })
+    snapshot = {
+        "time": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        "packages": snap_packages,
+    }
+    (snap / "snapshot.json").write_text(json.dumps(snapshot, indent=2) + "\n")
+    missing_old = [p["name"] for p in snap_packages if p["previous"] and not p["old_file"]]
+    if missing_old:
+        info("note: old package files not in pacman cache (not rollback-able): " + " ".join(missing_old))
+    info(f"Applying {len(files)} built package(s) with pacman ...")
+    r = subprocess.run(sudo_prefix() + ["pacman", "-U", "--noconfirm", *[str(f) for f in files]])
+    if r.returncode != 0:
+        die(f"pacman -U failed; rollback snapshot: {snap}")
+    bad = []
+    for rec in records:
+        q = subprocess.run(["pacman", "-Q", rec["name"]], capture_output=True, text=True)
+        got = q.stdout.split()[1] if q.returncode == 0 and len(q.stdout.split()) >= 2 else None
+        if got != rec["version"]:
+            bad.append(f"{rec['name']} (expected {rec['version']}, got {got})")
+    if bad:
+        die("post-install verification failed: " + ", ".join(bad))
+    (state / "last-applied.json").write_text(json.dumps(
+        {"time": snapshot["time"], "snapshot": str(snap)}, indent=2) + "\n")
+    info(f"Applied successfully. Rollback point: {snap}")
+
+
+def load_last_build(state: Path) -> list[dict]:
+    f = state / "last-build.json"
+    if not f.is_file():
+        die(f"no previous build found at {f}; run `pantheon-update build` first")
+    data = json.loads(f.read_text())
+    return data["packages"]
+
+
+def cmd_status(args) -> None:
+    manifest = load_manifest()
+    installed = installed_packages()
+    metas = load_metas(args.track, manifest)
+    w = max(len(p) for p in manifest)
+    w = max(w, len("PACKAGE"))
+    info(f"{'PACKAGE':{w}}  {'INSTALLED':14}  {'RECIPE':14}  {'UPSTREAM':10}  STATUS")
+    counts = {"ok": 0, "update": 0, "not-installed": 0, "newer-installed": 0}
+    for p in sorted(manifest):
+        meta = metas[p]
+        inst = installed.get(p)
+        up = manifest[p].get("upstream_latest", "")
+        if inst is None:
+            status = "not-installed"
+        else:
+            c = vercmp(meta["version"], inst)
+            status = "ok" if c == 0 else ("update" if c > 0 else "newer-installed")
+        counts[status] = counts.get(status, 0) + 1
+        info(f"{p:{w}}  {inst or '-':14}  {meta['version']:14}  {up:10}  {status}")
+    info("")
+    info(f"track={args.track}  packages={len(manifest)}  installed={counts['ok'] + counts['update'] + counts['newer-installed']}  "
+         f"updates={counts['update']}  missing={counts['not-installed']}")
+
+
+def cmd_build(args) -> None:
+    do_build(args, "build")
+
+
+def cmd_bootstrap(args) -> None:
+    info("Installing Arch's official pantheon group to provide working binaries and build headers ...")
+    r = subprocess.run(sudo_prefix() + ["pacman", "-S", "--noconfirm", "--needed", "pantheon"])
+    if r.returncode != 0:
+        die("bootstrap failed")
+    info("Bootstrap done. Rebuild all packages from source with `pantheon-update update`.")
+
+
+def cmd_update(args) -> None:
+    records = do_build(args, args.command)
+    if records:
+        do_apply(records, Path(args.state).expanduser())
+
+
+def cmd_install(args) -> None:
+    records = do_build(args, "install")
+    if records:
+        do_apply(records, Path(args.state).expanduser())
+
+
+def cmd_apply(args) -> None:
+    state = Path(args.state).expanduser()
+    records = load_last_build(state)
+    do_apply(records, state)
+
+
+def cmd_rollback(args) -> None:
+    state = Path(args.state).expanduser()
+    rb = state / "rollback"
+    snaps = sorted(p for p in rb.iterdir() if (p / "snapshot.json").is_file()) if rb.is_dir() else []
+    if not snaps:
+        die(f"no rollback snapshots in {rb}")
+    snap = rb / args.snapshot if args.snapshot else snaps[-1]
+    if not (snap / "snapshot.json").is_file():
+        die(f"no snapshot at {snap}")
+    data = json.loads((snap / "snapshot.json").read_text())
+    old_files = [p["old_file"] for p in data["packages"] if p.get("old_file") and Path(p["old_file"]).is_file()]
+    new_only = [p["name"] for p in data["packages"] if not p.get("previous")]
+    missing = [p["name"] for p in data["packages"] if p.get("previous") and not p.get("old_file")]
+    if missing:
+        info("warning: no cached old package for: " + " ".join(missing))
+    if old_files:
+        info(f"Restoring {len(old_files)} previous package(s) ...")
+        r = subprocess.run(sudo_prefix() + ["pacman", "-U", "--noconfirm", *old_files])
+        if r.returncode != 0:
+            die("pacman -U rollback failed")
+    installed = installed_packages()
+    to_remove = [n for n in new_only if n in installed]
+    if to_remove:
+        info("Removing packages first installed by that update: " + " ".join(to_remove))
+        r = subprocess.run(sudo_prefix() + ["pacman", "-R", "--noconfirm", *to_remove])
+        if r.returncode != 0:
+            die("pacman -R rollback failed")
+    info(f"Rolled back to snapshot {snap.name}")
+
+
+def cmd_sync_recipes(args) -> None:
+    if is_root():
+        die("run sync-recipes as a normal user")
+    manifest = load_manifest()
+    names = sorted(manifest)
+    if getattr(args, "only", None):
+        names = [x.strip() for x in args.only.split(",") if x.strip()]
+        unknown = [x for x in names if x not in manifest]
+        if unknown:
+            die(f"unknown package(s): {', '.join(unknown)}")
+    state = Path(args.state).expanduser()
+    tmp_root = state / "sync-recipes"
+    if tmp_root.exists():
+        shutil.rmtree(tmp_root)
+    tmp_root.mkdir(parents=True)
+    updated = 0
+    for p in names:
+        url = f"https://gitlab.archlinux.org/archlinux/packaging/packages/{p}.git"
+        dest = tmp_root / p
+        r = subprocess.run(["git", "clone", "--depth", "1", "-q", url, str(dest)],
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            die(f"failed to clone recipe for {p}: {r.stderr.strip()}")
+        target = ROOT / "recipes" / "stable" / p
+        if target.exists():
+            shutil.rmtree(target)
+        shutil.copytree(dest, target, ignore=shutil.ignore_patterns(".git"))
+        meta = read_recipe(p, "arch")
+        manifest[p]["arch_version"] = meta["pkgver"]
+        manifest[p]["arch_pkgrel"] = meta["pkgrel"]
+        manifest[p]["arch_patched"] = any(target.glob("*.patch"))
+        updated += 1
+    save_manifest(manifest)
+    info(f"Synced {updated} Arch recipe(s) into {ROOT / 'recipes' / 'stable'}")
+    info("Run `pantheon-update status` to see recipe versions, then `pantheon-update update`.")
+
+
+def add_common(p: argparse.ArgumentParser, track: bool = True) -> None:
+    # SUPPRESS keeps top-level --state/--track values when the option is absent here,
+    # while still accepting the option after the subcommand.
+    p.add_argument("--state", default=getattr(argparse, "SUPP" "RESS"),
+                   help=f"state directory (default: {DEFAULT_STATE})")
+    if track:
+        p.add_argument("--track", choices=TRACKS, default=getattr(argparse, "SUPP" "RESS"),
+                       help="recipe overlay: upstream (default) or arch")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        prog="pantheon-update",
+        description="Build-first source updater for Pantheon on Arch Linux.",
+    )
+    parser.add_argument("--state", default=str(DEFAULT_STATE))
+    parser.add_argument("--track", choices=TRACKS, default="upstream")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser("status", help="show installed / recipe / upstream versions")
+    add_common(p)
+
+    p = sub.add_parser("bootstrap", help="install Arch's official pantheon group (fresh machine prerequisite)")
+    add_common(p, track=False)
+
+    p = sub.add_parser("build", help="build packages from source without touching the system")
+    add_common(p)
+    p.add_argument("--all", action="store_true")
+    p.add_argument("--only", help="comma-separated package names")
+    p.add_argument("--force", action="store_true")
+    p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--skip-deps", action="store_true")
+
+    for name, helptext in (("update", "build then apply updates for installed Pantheon packages"),
+                           ("install", "build then install all Pantheon packages from source")):
+        p = sub.add_parser(name, help=helptext)
+        add_common(p)
+        p.add_argument("--all", action="store_true")
+        p.add_argument("--only", help="comma-separated package names")
+        p.add_argument("--force", action="store_true")
+        p.add_argument("--dry-run", action="store_true")
+        p.add_argument("--skip-deps", action="store_true")
+
+    p = sub.add_parser("apply", help="apply the last successful build")
+    add_common(p, track=False)
+
+    p = sub.add_parser("rollback", help="restore the previous applied package set")
+    add_common(p, track=False)
+    p.add_argument("--snapshot", help="snapshot directory name")
+
+    p = sub.add_parser("sync-recipes", help="refresh Arch PKGBUILDs from Arch GitLab")
+    add_common(p, track=False)
+    p.add_argument("--only", help="comma-separated package names")
+
+    args = parser.parse_args()
+    signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+    if not hasattr(args, "track"):
+        args.track = "upstream"
+    if "state" not in args:
+        args.state = str(DEFAULT_STATE)
+    elif not getattr(args, "state", None):
+        args.state = str(DEFAULT_STATE)
+    handlers = {
+        "status": cmd_status,
+        "bootstrap": cmd_bootstrap,
+        "build": cmd_build,
+        "update": cmd_update,
+        "install": cmd_install,
+        "apply": cmd_apply,
+        "rollback": cmd_rollback,
+        "sync-recipes": cmd_sync_recipes,
+    }
+    handlers[args.command](args)
+
+
+if __name__ == "__main__":
+    main()

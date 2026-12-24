@@ -1,0 +1,53 @@
+# Maintainer: Maxime Gauduin <alucryd@archlinux.org>
+
+pkgname=gala
+pkgver=9.0.0
+pkgrel=1
+pkgdesc='The Pantheon Window Manager'
+arch=(x86_64)
+url=https://github.com/elementary/gala
+license=(GPL-3.0-only)
+groups=(pantheon)
+depends=(
+  at-spi2-core
+  cairo
+  dconf
+  gdk-pixbuf2
+  glib2
+  glibc
+  glycin
+  gnome-desktop-4
+  granite7
+  graphene
+  gtk4
+  json-glib
+  libgee
+  libibus
+  libxext
+  libxfixes
+  mutter
+  pango
+  sqlite
+  systemd-libs
+  wayland
+)
+makedepends=(
+  git
+  meson
+  vala
+)
+provides=(libgala.so)
+source=(
+  gala::git+https://github.com/elementary/gala.git#tag=${pkgver}
+)
+b2sums=('SKIP')
+
+
+build() {
+  arch-meson gala build
+  meson compile -C build
+}
+
+package() {
+  meson install -C build --destdir "${pkgdir}"
+}

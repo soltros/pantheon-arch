@@ -1,0 +1,53 @@
+# Maintainer: Maxime Gauduin <alucryd@archlinux.org>
+
+pkgname=pantheon-files
+pkgver=7.3.3
+pkgrel=2
+pkgdesc='The Pantheon File Browser'
+arch=(x86_64)
+url=https://github.com/elementary/files
+license=(GPL-3.0-only)
+groups=(pantheon)
+depends=(
+  bash
+  cairo
+  dconf
+  gdk-pixbuf2
+  glib2
+  glibc
+  gtk3
+  gvfs
+  libcanberra
+  libcloudproviders
+  libgee
+  libgit2-glib
+  libgranite.so
+  libhandy-1.so
+  libportal
+  libportal-gtk3
+  pango
+  poppler-glib
+  zeitgeist
+)
+makedepends=(
+  git
+  meson
+  vala
+)
+optdepends=(
+  'contractor: Various context menu entries'
+  'tumbler: Thumbnails generation'
+)
+source=(pantheon-files::git+https://github.com/elementary/files.git#tag=${pkgver})
+b2sums=('580b3a59019468dd99c19a26a5f75f35169ffc87e7dcdbd9475dbc62573bc6fda67102cfbe3ee4604eaeaddc544bc76fcf8e8b2a92f8ea4bb3a95d53879b54ee')
+
+build() {
+  arch-meson pantheon-files build
+  ninja -C build
+}
+
+package() {
+  DESTDIR="${pkgdir}" ninja -C build install
+}
+
+# vim: ts=2 sw=2 et:

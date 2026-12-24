@@ -1,0 +1,39 @@
+# Maintainer: Maxime Gauduin <alucryd@archlinux.org>
+
+pkgname=pantheon-sideload
+pkgver=6.3.1
+pkgrel=3
+pkgdesc='Flatpak installer for Pantheon'
+arch=(x86_64)
+url=https://github.com/elementary/sideload
+license=(GPL-3.0-or-later)
+depends=(
+  dconf
+  flatpak
+  glib2
+  glibc
+  gtk4
+  hicolor-icon-theme
+  libgee
+  libgranite-7.so
+  libxml2
+)
+makedepends=(
+  git
+  meson
+  vala
+)
+groups=(pantheon)
+source=(pantheon-sideload::git+https://github.com/elementary/sideload.git#tag=${pkgver})
+b2sums=('f5a2fee5161c005f7de661ac88e47d7765d02c4a5008dd5bf2fa9fe3ab7f42cd8fedac0758aa822b771621885532d4541a705175910be27ed9755b5095e1711e')
+
+build() {
+  arch-meson pantheon-sideload build
+  ninja -C build
+}
+
+package() {
+  DESTDIR="${pkgdir}" ninja -C build install
+}
+
+# vim: ts=2 sw=2 et:

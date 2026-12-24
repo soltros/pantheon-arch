@@ -1,0 +1,58 @@
+# Maintainer: Maxime Gauduin <alucryd@archlinux.org>
+# Contributor: Ner0 <darkelfdarkelf666@yahoo.co.uk>
+
+pkgname=pantheon-videos
+pkgver=9.0.0
+pkgrel=3
+pkgdesc='The Pantheon Video Player'
+arch=(x86_64)
+url='https://github.com/elementary/videos'
+license=(GPL-3.0-only)
+groups=(pantheon)
+depends=(
+  dconf
+  elementary-icon-theme
+  gdk-pixbuf2
+  glib2
+  glibc
+  gst-plugins-base-libs
+  gstreamer
+  gtk-theme-elementary
+  gtk4
+  hicolor-icon-theme
+  libadwaita-1.so
+  libgee
+  libgranite-7.so
+  tumbler
+)
+makedepends=(
+  git
+  meson
+  vala
+)
+optdepends=(
+  'gst-plugins-base: "Base" plugin libraries'
+  'gst-plugins-good: "Good" plugin libraries'
+  'gst-plugins-bad: "Bad" plugin libraries'
+  'gst-plugins-ugly: "Ugly" plugin libraries'
+)
+source=(pantheon-videos::git+https://github.com/elementary/videos.git#tag=${pkgver})
+b2sums=('705c0a8b76c4fdaea6d0dd1f8ec729a261a9c9d21f4caa0693bc7a3fd57dfb0698b81d23c4e0428b111f803e9757b9ef55156f9a839cac4dfc70da84ea4da067')
+
+prepare() {
+  cd pantheon-videos
+
+  # Hardcode elementary styles
+  git cherry-pick -n 6c1d86b18551553502e93890e6a08e650c382656
+}
+
+build() {
+  arch-meson pantheon-videos build
+  ninja -C build
+}
+
+package() {
+  DESTDIR="${pkgdir}" ninja -C build install
+}
+
+# vim: ts=2 sw=2 et:

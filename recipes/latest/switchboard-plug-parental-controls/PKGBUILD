@@ -1,0 +1,44 @@
+# Maintainer: Maxime Gauduin <alucryd@archlinux.org>
+
+pkgname=switchboard-plug-parental-controls
+pkgver=8.0.2
+pkgrel=1
+pkgdesc='Switchboard Parental Controls Plug'
+arch=(x86_64)
+url=https://github.com/elementary/switchboard-plug-parental-controls
+license=(GPL-3.0-only)
+groups=(pantheon)
+depends=(
+  accountsservice
+  flatpak
+  glib2
+  glibc
+  gtk4
+  hicolor-icon-theme
+  libgee
+  libgranite-7.so
+  libmalcontent-0.so
+  libswitchboard-3.so
+  polkit
+)
+makedepends=(
+  git
+  meson
+  vala
+)
+source=(
+  switchboard-plug-parental-controls::git+https://github.com/elementary/settings-screentime-limits.git#tag=${pkgver}
+)
+b2sums=('SKIP')
+
+
+build() {
+  arch-meson switchboard-plug-parental-controls build
+  ninja -C build
+}
+
+package() {
+  DESTDIR="${pkgdir}" ninja -C build install
+}
+
+# vim: ts=2 sw=2 et:

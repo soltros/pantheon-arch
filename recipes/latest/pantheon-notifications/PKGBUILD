@@ -1,0 +1,42 @@
+# Maintainer: Maxime Gauduin <alucryd@archlinux.org>
+
+pkgname=pantheon-notifications
+pkgver=9.0.0
+pkgrel=1
+pkgdesc='Notification server for Pantheon'
+arch=(x86_64)
+url=https://github.com/elementary/notifications
+license=(GPL-3.0-only)
+groups=(pantheon)
+depends=(
+  dconf
+  gdk-pixbuf2
+  glib2
+  glibc
+  granite7
+  gtk4
+  libadwaita
+  libcanberra
+  libgee
+  libx11
+  wayland
+)
+makedepends=(
+  git
+  intltool
+  meson
+  vala
+)
+source=(
+  pantheon-notifications::git+https://github.com/elementary/notifications.git#tag=${pkgver}
+)
+b2sums=('SKIP')
+
+build() {
+  arch-meson pantheon-notifications build
+  ninja -C build
+}
+
+package() {
+  DESTDIR="${pkgdir}" ninja -C build install
+}

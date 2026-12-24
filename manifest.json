@@ -1,0 +1,2468 @@
+{
+ "capnet-assist": {
+  "package": "capnet-assist",
+  "pkgbase": "capnet-assist",
+  "arch_version": "9.0.0",
+  "arch_pkgrel": "1",
+  "arch_repo": "extra",
+  "description": "Captive Portal Assistant",
+  "url": "https://github.com/elementary/capnet-assist",
+  "upstream_repo": "elementary/capnet-assist",
+  "upstream_url": "https://github.com/elementary/capnet-assist",
+  "upstream_latest": "9.0.0",
+  "depends": [
+   "dconf",
+   "gcr-4",
+   "glib2",
+   "glibc",
+   "gtk4",
+   "hicolor-icon-theme",
+   "libadwaita-1.so=0-64",
+   "libgranite-7.so=7-64",
+   "networkmanager",
+   "webkitgtk-6.0"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "contractor": {
+  "package": "contractor",
+  "pkgbase": "contractor",
+  "arch_version": "9.0.0",
+  "arch_pkgrel": "1",
+  "arch_repo": "extra",
+  "description": "A desktop-wide extension service",
+  "url": "https://github.com/elementary/contractor",
+  "upstream_repo": "elementary/contractor",
+  "upstream_url": "https://github.com/elementary/contractor",
+  "upstream_latest": "9.0.0",
+  "depends": [
+   "glib2",
+   "glibc",
+   "libgee"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "elementary-icon-theme": {
+  "package": "elementary-icon-theme",
+  "pkgbase": "elementary-icon-theme",
+  "arch_version": "9.0.0",
+  "arch_pkgrel": "1",
+  "arch_repo": "extra",
+  "description": "Named, vector icons for elementary OS",
+  "url": "https://github.com/elementary/icons",
+  "upstream_repo": "elementary/icons",
+  "upstream_url": "https://github.com/elementary/icons",
+  "upstream_latest": "9.0.0",
+  "depends": [
+   "hicolor-icon-theme"
+  ],
+  "makedepends": [
+   "git",
+   "librsvg",
+   "meson",
+   "xorg-xcursorgen"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "elementary-wallpapers": {
+  "package": "elementary-wallpapers",
+  "pkgbase": "elementary-wallpapers",
+  "arch_version": "8.0.0",
+  "arch_pkgrel": "2",
+  "arch_repo": "extra",
+  "description": "Collection of wallpapers for elementary OS",
+  "url": "https://github.com/elementary/wallpapers",
+  "upstream_repo": "elementary/wallpapers",
+  "upstream_url": "https://github.com/elementary/wallpapers",
+  "upstream_latest": "8.0.0",
+  "depends": [],
+  "makedepends": [
+   "git",
+   "meson"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "gala": {
+  "package": "gala",
+  "pkgbase": "gala",
+  "arch_version": "8.6.2",
+  "arch_pkgrel": "4",
+  "arch_repo": "extra",
+  "description": "The Pantheon Window Manager",
+  "url": "https://github.com/elementary/gala",
+  "upstream_repo": "elementary/gala",
+  "upstream_url": "https://github.com/elementary/gala",
+  "upstream_latest": "9.0.0",
+  "depends": [
+   "at-spi2-core",
+   "cairo",
+   "dconf",
+   "gdk-pixbuf2",
+   "glib2",
+   "glibc",
+   "glycin",
+   "gnome-desktop-4",
+   "granite7",
+   "graphene",
+   "gtk4",
+   "json-glib",
+   "libgee",
+   "libibus",
+   "libxext",
+   "libxfixes",
+   "mutter",
+   "pango",
+   "sqlite",
+   "systemd-libs",
+   "wayland"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": true
+ },
+ "granite": {
+  "package": "granite",
+  "pkgbase": "granite",
+  "arch_version": "6.2.0",
+  "arch_pkgrel": "3",
+  "arch_repo": "extra",
+  "description": "Library that extends GTK",
+  "url": "https://github.com/elementary/granite",
+  "upstream_repo": "elementary/granite",
+  "upstream_url": "https://github.com/elementary/granite",
+  "upstream_latest": "6.3.0",
+  "depends": [
+   "cairo",
+   "gdk-pixbuf2",
+   "glib2",
+   "glibc",
+   "gsettings-desktop-schemas",
+   "gtk3",
+   "hicolor-icon-theme",
+   "libgee",
+   "pango"
+  ],
+  "makedepends": [
+   "git",
+   "gobject-introspection",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "granite7": {
+  "package": "granite7",
+  "pkgbase": "granite7",
+  "arch_version": "7.8.1",
+  "arch_pkgrel": "5",
+  "arch_repo": "extra",
+  "description": "Library that extends GTK",
+  "url": "https://github.com/elementary/granite",
+  "upstream_repo": "elementary/granite",
+  "upstream_url": "https://github.com/elementary/granite",
+  "upstream_latest": "7.9.0",
+  "depends": [
+   "glib2",
+   "glibc",
+   "gsettings-desktop-schemas",
+   "gtk4",
+   "hicolor-icon-theme",
+   "libgee",
+   "pango"
+  ],
+  "makedepends": [
+   "git",
+   "gobject-introspection",
+   "libshumate",
+   "meson",
+   "sassc",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": true
+ },
+ "gtk-theme-elementary": {
+  "package": "gtk-theme-elementary",
+  "pkgbase": "gtk-theme-elementary",
+  "arch_version": "8.2.2",
+  "arch_pkgrel": "2",
+  "arch_repo": "extra",
+  "description": "elementary GTK theme",
+  "url": "https://github.com/elementary/stylesheet",
+  "upstream_repo": "elementary/stylesheet",
+  "upstream_url": "https://github.com/elementary/stylesheet",
+  "upstream_latest": "8.2.2",
+  "depends": [],
+  "makedepends": [
+   "git",
+   "meson",
+   "sassc"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "lightdm-pantheon-greeter": {
+  "package": "lightdm-pantheon-greeter",
+  "pkgbase": "lightdm-pantheon-greeter",
+  "arch_version": "8.1.2",
+  "arch_pkgrel": "3",
+  "arch_repo": "extra",
+  "description": "Pantheon greeter for LightDM",
+  "url": "https://github.com/elementary/greeter",
+  "upstream_repo": "elementary/greeter",
+  "upstream_url": "https://github.com/elementary/greeter",
+  "upstream_latest": "8.1.2",
+  "depends": [
+   "accountsservice",
+   "dconf",
+   "gdk-pixbuf2",
+   "glib2",
+   "glibc",
+   "granite7",
+   "gtk4",
+   "hicolor-icon-theme",
+   "libadwaita",
+   "libgee",
+   "lightdm",
+   "pantheon-session",
+   "wayland"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "live-chart": {
+  "package": "live-chart",
+  "pkgbase": "live-chart",
+  "arch_version": "2.0.0",
+  "arch_pkgrel": "1",
+  "arch_repo": "extra",
+  "description": "A real-time charting library for Vala and GTK4 based on Cairo",
+  "url": "https://github.com/elementary/monitor",
+  "upstream_repo": "elementary/live-chart",
+  "upstream_url": "https://github.com/elementary/live-chart",
+  "upstream_latest": "2.0.0",
+  "depends": [
+   "cairo",
+   "glib2",
+   "glibc",
+   "gtk4",
+   "libgee"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala",
+   "xorg-server-xvfb"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-appcenter": {
+  "package": "pantheon-appcenter",
+  "pkgbase": "pantheon-appcenter",
+  "arch_version": "8.4.0",
+  "arch_pkgrel": "1",
+  "arch_repo": "extra",
+  "description": "App store for Pantheon",
+  "url": "https://github.com/elementary/appcenter",
+  "upstream_repo": "elementary/appcenter",
+  "upstream_url": "https://github.com/elementary/appcenter",
+  "upstream_latest": "8.5.0",
+  "depends": [
+   "appstream",
+   "dconf",
+   "flatpak",
+   "glib2",
+   "glibc",
+   "granite7",
+   "gtk4",
+   "hicolor-icon-theme",
+   "json-glib",
+   "libadwaita",
+   "libgee",
+   "libportal",
+   "libportal-gtk4",
+   "libsoup3",
+   "libxml2"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "sassc",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-applications-menu": {
+  "package": "pantheon-applications-menu",
+  "pkgbase": "pantheon-applications-menu",
+  "arch_version": "8.0.4",
+  "arch_pkgrel": "2",
+  "arch_repo": "extra",
+  "description": "The Pantheon Application Menu",
+  "url": "https://github.com/elementary/applications-menu",
+  "upstream_repo": "elementary/applications-menu",
+  "upstream_url": "https://github.com/elementary/applications-menu",
+  "upstream_latest": "8.0.4",
+  "depends": [
+   "dconf",
+   "gdk-pixbuf2",
+   "glib2",
+   "glibc",
+   "granite7",
+   "gtk4",
+   "json-glib",
+   "libadwaita",
+   "libgee",
+   "libswitchboard-3.so=0-64",
+   "wingpanel"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-bluetooth-daemon": {
+  "package": "pantheon-bluetooth-daemon",
+  "pkgbase": "pantheon-bluetooth-daemon",
+  "arch_version": "1.1.0",
+  "arch_pkgrel": "3",
+  "arch_repo": "extra",
+  "description": "Send and receive files via Bluetooth for Pantheon",
+  "url": "https://github.com/elementary/bluetooth-daemon",
+  "upstream_repo": "elementary/bluetooth-daemon",
+  "upstream_url": "https://github.com/elementary/bluetooth-daemon",
+  "upstream_latest": "8.0.0",
+  "depends": [
+   "bluez",
+   "dconf",
+   "glib2",
+   "glibc",
+   "granite7",
+   "gtk4",
+   "hicolor-icon-theme",
+   "libgee"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-calculator": {
+  "package": "pantheon-calculator",
+  "pkgbase": "pantheon-calculator",
+  "arch_version": "9.0.0",
+  "arch_pkgrel": "2",
+  "arch_repo": "extra",
+  "description": "The Pantheon Calculator",
+  "url": "https://github.com/elementary/calculator",
+  "upstream_repo": "elementary/calculator",
+  "upstream_url": "https://github.com/elementary/calculator",
+  "upstream_latest": "9.0.0",
+  "depends": [
+   "dconf",
+   "elementary-icon-theme",
+   "glib2",
+   "glibc",
+   "gtk-theme-elementary",
+   "gtk4",
+   "hicolor-icon-theme",
+   "libgranite-7.so=7-64"
+  ],
+  "makedepends": [
+   "git",
+   "intltool",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-calendar": {
+  "package": "pantheon-calendar",
+  "pkgbase": "pantheon-calendar",
+  "arch_version": "9.0.0",
+  "arch_pkgrel": "1",
+  "arch_repo": "extra",
+  "description": "The Pantheon Calendar",
+  "url": "https://github.com/elementary/calendar",
+  "upstream_repo": "elementary/calendar",
+  "upstream_url": "https://github.com/elementary/calendar",
+  "upstream_latest": "9.0.0",
+  "depends": [
+   "dconf",
+   "evolution-data-server",
+   "folks",
+   "geoclue",
+   "geocode-glib-2",
+   "glib2",
+   "glibc",
+   "granite7",
+   "gtk4",
+   "hicolor-icon-theme",
+   "libadwaita",
+   "libedataserverui4",
+   "libfolks.so=26-64",
+   "libgee",
+   "libical",
+   "libportal",
+   "libportal-gtk4",
+   "libshumate"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": true
+ },
+ "pantheon-camera": {
+  "package": "pantheon-camera",
+  "pkgbase": "pantheon-camera",
+  "arch_version": "9.0.0",
+  "arch_pkgrel": "2",
+  "arch_repo": "extra",
+  "description": "The Pantheon Camera Application",
+  "url": "https://github.com/elementary/camera",
+  "upstream_repo": "elementary/camera",
+  "upstream_url": "https://github.com/elementary/camera",
+  "upstream_latest": "9.0.0",
+  "depends": [
+   "dconf",
+   "glib2",
+   "glibc",
+   "gst-plugins-base",
+   "gst-plugins-base-libs",
+   "gst-plugins-good",
+   "gstreamer",
+   "gtk4",
+   "hicolor-icon-theme",
+   "libcanberra.so=0-64",
+   "libgranite-7.so=7-64"
+  ],
+  "makedepends": [
+   "appstream",
+   "git",
+   "intltool",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-code": {
+  "package": "pantheon-code",
+  "pkgbase": "pantheon-code",
+  "arch_version": "8.4.0",
+  "arch_pkgrel": "2",
+  "arch_repo": "extra",
+  "description": "The Pantheon Text Editor",
+  "url": "https://github.com/elementary/code",
+  "upstream_repo": "elementary/code",
+  "upstream_url": "https://github.com/elementary/code",
+  "upstream_latest": "8.4.0",
+  "depends": [
+   "ctags",
+   "dconf",
+   "editorconfig-core-c",
+   "fontconfig",
+   "glib2",
+   "glibc",
+   "gtk3",
+   "gtksourceview4",
+   "hicolor-icon-theme",
+   "libgee",
+   "libgit2-glib",
+   "libgranite.so=6-64",
+   "libhandy-1.so=0-64",
+   "libpeas-2.so=0-64",
+   "pango",
+   "polkit",
+   "vala",
+   "vte3"
+  ],
+  "makedepends": [
+   "git",
+   "gobject-introspection",
+   "gtkspell3",
+   "libsoup3",
+   "meson"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-default-settings": {
+  "package": "pantheon-default-settings",
+  "pkgbase": "pantheon-default-settings",
+  "arch_version": "8.1.1",
+  "arch_pkgrel": "5",
+  "arch_repo": "extra",
+  "description": "Default settings for Pantheon",
+  "url": "https://github.com/elementary/default-settings.git",
+  "upstream_repo": "elementary/default-settings",
+  "upstream_url": "https://github.com/elementary/default-settings",
+  "upstream_latest": "8.1.1",
+  "depends": [
+   "accountsservice",
+   "dconf",
+   "polkit"
+  ],
+  "makedepends": [
+   "git",
+   "meson"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-dock": {
+  "package": "pantheon-dock",
+  "pkgbase": "pantheon-dock",
+  "arch_version": "8.3.3",
+  "arch_pkgrel": "2",
+  "arch_repo": "extra",
+  "description": "A quick app launcher and window switcher for Pantheon",
+  "url": "https://github.com/elementary/dock",
+  "upstream_repo": "elementary/dock",
+  "upstream_url": "https://github.com/elementary/dock",
+  "upstream_latest": "9.1.0",
+  "depends": [
+   "cairo",
+   "dconf",
+   "gala",
+   "glib2",
+   "glibc",
+   "granite7",
+   "graphene",
+   "gtk4",
+   "libadwaita",
+   "libx11",
+   "wayland"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-feedback": {
+  "package": "pantheon-feedback",
+  "pkgbase": "pantheon-feedback",
+  "arch_version": "8.1.1",
+  "arch_pkgrel": "1",
+  "arch_repo": "extra",
+  "description": "GitHub Issue Reporter for Pantheon",
+  "url": "https://github.com/elementary/feedback",
+  "upstream_repo": "elementary/feedback",
+  "upstream_url": "https://github.com/elementary/feedback",
+  "upstream_latest": "8.1.1",
+  "depends": [
+   "appstream",
+   "dconf",
+   "glib2",
+   "glibc",
+   "granite7",
+   "gtk4",
+   "hicolor-icon-theme",
+   "libadwaita"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-files": {
+  "package": "pantheon-files",
+  "pkgbase": "pantheon-files",
+  "arch_version": "7.3.3",
+  "arch_pkgrel": "2",
+  "arch_repo": "extra",
+  "description": "The Pantheon File Browser",
+  "url": "https://github.com/elementary/files",
+  "upstream_repo": "elementary/files",
+  "upstream_url": "https://github.com/elementary/files",
+  "upstream_latest": "7.3.3",
+  "depends": [
+   "bash",
+   "cairo",
+   "dconf",
+   "gdk-pixbuf2",
+   "glib2",
+   "glibc",
+   "gtk3",
+   "gvfs",
+   "libcanberra",
+   "libcloudproviders",
+   "libgee",
+   "libgit2-glib",
+   "libgranite.so=6-64",
+   "libhandy-1.so=0-64",
+   "libportal",
+   "libportal-gtk3",
+   "pango",
+   "poppler-glib",
+   "zeitgeist"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-iconbrowser": {
+  "package": "pantheon-iconbrowser",
+  "pkgbase": "pantheon-iconbrowser",
+  "arch_version": "8.1.0",
+  "arch_pkgrel": "1",
+  "arch_repo": "extra",
+  "description": "Browse and search system icons",
+  "url": "https://github.com/elementary/iconbrowser",
+  "upstream_repo": "elementary/iconbrowser",
+  "upstream_url": "https://github.com/elementary/iconbrowser",
+  "upstream_latest": "8.1.0",
+  "depends": [
+   "dconf",
+   "elementary-icon-theme",
+   "glib2",
+   "glibc",
+   "granite7",
+   "gtk-theme-elementary",
+   "gtk4",
+   "gtksourceview5",
+   "hicolor-icon-theme"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-initial-setup": {
+  "package": "pantheon-initial-setup",
+  "pkgbase": "pantheon-initial-setup",
+  "arch_version": "8.0.1",
+  "arch_pkgrel": "2",
+  "arch_repo": "extra",
+  "description": "New user setup app designed for Pantheon",
+  "url": "https://github.com/elementary/initial-setup",
+  "upstream_repo": "elementary/initial-setup",
+  "upstream_url": "https://github.com/elementary/initial-setup",
+  "upstream_latest": "8.0.1",
+  "depends": [
+   "accountsservice",
+   "glib2",
+   "glibc",
+   "gnome-settings-daemon",
+   "granite7",
+   "gtk4",
+   "hicolor-icon-theme",
+   "json-glib",
+   "libadwaita",
+   "libgee",
+   "libpwquality",
+   "libx11",
+   "libxkbcommon",
+   "pantheon-wayland",
+   "polkit"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-mail": {
+  "package": "pantheon-mail",
+  "pkgbase": "pantheon-mail",
+  "arch_version": "8.0.1",
+  "arch_pkgrel": "3",
+  "arch_repo": "extra",
+  "description": "Mail app designed for Pantheon",
+  "url": "https://github.com/elementary/mail",
+  "upstream_repo": "elementary/mail",
+  "upstream_url": "https://github.com/elementary/mail",
+  "upstream_latest": "8.0.2",
+  "depends": [
+   "dconf",
+   "elementary-icon-theme",
+   "gdk-pixbuf2",
+   "glib2",
+   "glibc",
+   "gtk-theme-elementary",
+   "gtk3",
+   "hicolor-icon-theme",
+   "libcamel-1.2.so=68-64",
+   "libedataserver-1.2.so=28-64",
+   "libedataserverui-1.2.so=4-64",
+   "libfolks.so=26-64",
+   "libgee",
+   "libgranite.so=6-64",
+   "libhandy-1.so=0-64",
+   "libportal",
+   "libportal-gtk3",
+   "pango",
+   "webkit2gtk-4.1"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": true
+ },
+ "pantheon-maps": {
+  "package": "pantheon-maps",
+  "pkgbase": "pantheon-maps",
+  "arch_version": "9.0.0",
+  "arch_pkgrel": "1",
+  "arch_repo": "extra",
+  "description": "Map viewer designed for Pantheon",
+  "url": "https://github.com/elementary/maps",
+  "upstream_repo": "elementary/maps",
+  "upstream_url": "https://github.com/elementary/maps",
+  "upstream_latest": "9.0.0",
+  "depends": [
+   "dconf",
+   "geoclue",
+   "geocode-glib-2",
+   "glib2",
+   "glibc",
+   "granite7",
+   "gtk4",
+   "hicolor-icon-theme",
+   "libadwaita",
+   "libshumate"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-monitor": {
+  "package": "pantheon-monitor",
+  "pkgbase": "pantheon-monitor",
+  "arch_version": "8.0.1",
+  "arch_pkgrel": "1",
+  "arch_repo": "extra",
+  "description": "Manage processes and monitor system resources",
+  "url": "https://github.com/elementary/monitor",
+  "upstream_repo": "elementary/monitor",
+  "upstream_url": "https://github.com/elementary/monitor",
+  "upstream_latest": "8.0.1",
+  "depends": [
+   "dconf",
+   "flatpak",
+   "glib2",
+   "glibc",
+   "granite7",
+   "gtk4",
+   "hicolor-icon-theme",
+   "libadwaita",
+   "libgee",
+   "libgtop",
+   "libx11",
+   "libxnvctrl",
+   "live-chart",
+   "pciutils",
+   "udisks2"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "sassc",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-music": {
+  "package": "pantheon-music",
+  "pkgbase": "pantheon-music",
+  "arch_version": "9.0.0",
+  "arch_pkgrel": "3",
+  "arch_repo": "extra",
+  "description": "The Pantheon Music Player",
+  "url": "https://github.com/elementary/music",
+  "upstream_repo": "elementary/music",
+  "upstream_url": "https://github.com/elementary/music",
+  "upstream_latest": "9.0.0",
+  "depends": [
+   "dconf",
+   "elementary-icon-theme",
+   "gdk-pixbuf2",
+   "glib2",
+   "glibc",
+   "gst-plugins-base-libs",
+   "gstreamer",
+   "gtk-theme-elementary",
+   "gtk4",
+   "hicolor-icon-theme",
+   "libadwaita-1.so=0-64",
+   "libgranite-7.so=7-64"
+  ],
+  "makedepends": [
+   "git",
+   "gobject-introspection",
+   "intltool",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-notifications": {
+  "package": "pantheon-notifications",
+  "pkgbase": "pantheon-notifications",
+  "arch_version": "8.1.2",
+  "arch_pkgrel": "2",
+  "arch_repo": "extra",
+  "description": "Gtk Notifications Server",
+  "url": "https://github.com/elementary/notifications",
+  "upstream_repo": "elementary/notifications",
+  "upstream_url": "https://github.com/elementary/notifications",
+  "upstream_latest": "9.0.0",
+  "depends": [
+   "dconf",
+   "gdk-pixbuf2",
+   "glib2",
+   "glibc",
+   "granite7",
+   "gtk4",
+   "libadwaita",
+   "libcanberra",
+   "libgee",
+   "libx11",
+   "wayland"
+  ],
+  "makedepends": [
+   "git",
+   "intltool",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-onboarding": {
+  "package": "pantheon-onboarding",
+  "pkgbase": "pantheon-onboarding",
+  "arch_version": "8.1.0",
+  "arch_pkgrel": "2",
+  "arch_repo": "extra",
+  "description": "Onboarding app for new users",
+  "url": "https://github.com/elementary/onboarding",
+  "upstream_repo": "elementary/onboarding",
+  "upstream_url": "https://github.com/elementary/onboarding",
+  "upstream_latest": "8.1.0",
+  "depends": [
+   "dconf",
+   "glib2",
+   "glibc",
+   "gnome-settings-daemon",
+   "gtk4",
+   "hicolor-icon-theme",
+   "libadwaita-1.so=0-64",
+   "libgranite-7.so=7-64",
+   "pantheon-appcenter",
+   "pantheon-settings-daemon",
+   "pantheon-wayland"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-photos": {
+  "package": "pantheon-photos",
+  "pkgbase": "pantheon-photos",
+  "arch_version": "8.0.2",
+  "arch_pkgrel": "2",
+  "arch_repo": "extra",
+  "description": "The Pantheon Photos Manager",
+  "url": "https://github.com/elementary/photos",
+  "upstream_repo": "elementary/photos",
+  "upstream_url": "https://github.com/elementary/photos",
+  "upstream_latest": "8.0.2",
+  "depends": [
+   "cairo",
+   "dconf",
+   "elementary-icon-theme",
+   "gdk-pixbuf2",
+   "geocode-glib-2",
+   "glib2",
+   "glibc",
+   "gst-plugins-base-libs",
+   "gstreamer",
+   "gtk-theme-elementary",
+   "gtk3",
+   "hicolor-icon-theme",
+   "libexif",
+   "libgee",
+   "libgexiv2",
+   "libgphoto2",
+   "libgranite.so=6-64",
+   "libgudev-1.0.so=0-64",
+   "libhandy-1.so=0-64",
+   "libportal",
+   "libportal-gtk3",
+   "libraw",
+   "libwebp",
+   "pango",
+   "sqlite"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-polkit-agent": {
+  "package": "pantheon-polkit-agent",
+  "pkgbase": "pantheon-polkit-agent",
+  "arch_version": "8.1.0",
+  "arch_pkgrel": "1",
+  "arch_repo": "extra",
+  "description": "Pantheon Polkit Agent",
+  "url": "https://github.com/elementary/pantheon-agent-polkit",
+  "upstream_repo": "elementary/pantheon-agent-polkit",
+  "upstream_url": "https://github.com/elementary/pantheon-agent-polkit",
+  "upstream_latest": "8.1.0",
+  "depends": [
+   "gcr-4",
+   "glib2",
+   "glibc",
+   "gtk4",
+   "libadwaita-1.so=0-64",
+   "libgranite-7.so=7-64",
+   "pantheon-wayland",
+   "polkit"
+  ],
+  "makedepends": [
+   "cmake",
+   "git",
+   "intltool",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-quick-settings": {
+  "package": "pantheon-quick-settings",
+  "pkgbase": "pantheon-quick-settings",
+  "arch_version": "1.4.0",
+  "arch_pkgrel": "1",
+  "arch_repo": "extra",
+  "description": "Quick Settings Indicator",
+  "url": "https://github.com/elementary/quick-settings",
+  "upstream_repo": "elementary/quick-settings",
+  "upstream_url": "https://github.com/elementary/quick-settings",
+  "upstream_latest": "1.4.0",
+  "depends": [
+   "accountsservice",
+   "dconf",
+   "glib2",
+   "glibc",
+   "gnome-settings-daemon",
+   "granite7",
+   "gtk4",
+   "libadwaita",
+   "libpackagekit-glib",
+   "pantheon-settings-daemon",
+   "wayland",
+   "wingpanel"
+  ],
+  "makedepends": [
+   "git",
+   "libportal",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-screenshot": {
+  "package": "pantheon-screenshot",
+  "pkgbase": "pantheon-screenshot",
+  "arch_version": "9.0.0",
+  "arch_pkgrel": "2",
+  "arch_repo": "extra",
+  "description": "The Pantheon Screenshot Tool",
+  "url": "https://github.com/elementary/screenshot",
+  "upstream_repo": "elementary/screenshot",
+  "upstream_url": "https://github.com/elementary/screenshot",
+  "upstream_latest": "9.0.0",
+  "depends": [
+   "dconf",
+   "gdk-pixbuf2",
+   "glib2",
+   "glibc",
+   "gtk4",
+   "hicolor-icon-theme",
+   "libgranite-7.so=7-64",
+   "libportal",
+   "pango"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-session": {
+  "package": "pantheon-session",
+  "pkgbase": "pantheon-session",
+  "arch_version": "8.1.0",
+  "arch_pkgrel": "2",
+  "arch_repo": "extra",
+  "description": "Session settings for Pantheon",
+  "url": "https://github.com/elementary/session-settings",
+  "upstream_repo": "elementary/session-settings",
+  "upstream_url": "https://github.com/elementary/session-settings",
+  "upstream_latest": "9.1.0",
+  "depends": [
+   "elementary-icon-theme",
+   "elementary-wallpapers",
+   "gala",
+   "gnome-session",
+   "gnome-settings-daemon",
+   "gtk-theme-elementary",
+   "inter-font",
+   "pantheon-applications-menu",
+   "pantheon-default-settings",
+   "pantheon-dock",
+   "pantheon-files",
+   "pantheon-notifications",
+   "pantheon-polkit-agent",
+   "pantheon-quick-settings",
+   "pantheon-settings-daemon",
+   "sound-theme-elementary",
+   "ttf-opensans",
+   "ttf-roboto-mono",
+   "wingpanel",
+   "xdg-desktop-portal-gtk",
+   "xdg-desktop-portal-pantheon"
+  ],
+  "makedepends": [
+   "git",
+   "meson"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": true
+ },
+ "pantheon-settings-daemon": {
+  "package": "pantheon-settings-daemon",
+  "pkgbase": "pantheon-settings-daemon",
+  "arch_version": "8.5.0",
+  "arch_pkgrel": "5",
+  "arch_repo": "extra",
+  "description": "Manage settings and background tasks for Pantheon",
+  "url": "https://github.com/elementary/settings-daemon",
+  "upstream_repo": "elementary/settings-daemon",
+  "upstream_url": "https://github.com/elementary/settings-daemon",
+  "upstream_latest": "9.1.0",
+  "depends": [
+   "accountsservice",
+   "dconf",
+   "fwupd",
+   "gdk-pixbuf2",
+   "geoclue",
+   "glib2",
+   "glibc",
+   "gnome-settings-daemon",
+   "gsettings-desktop-schemas",
+   "gtk4",
+   "libgexiv2",
+   "libpackagekit-glib2.so=18-64"
+  ],
+  "makedepends": [
+   "git",
+   "granite7",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": true
+ },
+ "pantheon-shortcut-overlay": {
+  "package": "pantheon-shortcut-overlay",
+  "pkgbase": "pantheon-shortcut-overlay",
+  "arch_version": "8.1.0",
+  "arch_pkgrel": "2",
+  "arch_repo": "extra",
+  "description": "A native, OS-wide shortcut overlay for Pantheon",
+  "url": "https://github.com/elementary/shortcut-overlay",
+  "upstream_repo": "elementary/shortcut-overlay",
+  "upstream_url": "https://github.com/elementary/shortcut-overlay",
+  "upstream_latest": "8.1.0",
+  "depends": [
+   "gala",
+   "glib2",
+   "glibc",
+   "gnome-settings-daemon",
+   "gsettings-desktop-schemas",
+   "gtk4",
+   "libgee",
+   "libgranite-7.so=7-64",
+   "pantheon-wayland"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-sideload": {
+  "package": "pantheon-sideload",
+  "pkgbase": "pantheon-sideload",
+  "arch_version": "6.3.1",
+  "arch_pkgrel": "3",
+  "arch_repo": "extra",
+  "description": "Flatpak installer for Pantheon",
+  "url": "https://github.com/elementary/sideload",
+  "upstream_repo": "elementary/sideload",
+  "upstream_url": "https://github.com/elementary/sideload",
+  "upstream_latest": "6.3.1",
+  "depends": [
+   "dconf",
+   "flatpak",
+   "glib2",
+   "glibc",
+   "gtk4",
+   "hicolor-icon-theme",
+   "libgee",
+   "libgranite-7.so=7-64",
+   "libxml2"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-tasks": {
+  "package": "pantheon-tasks",
+  "pkgbase": "pantheon-tasks",
+  "arch_version": "6.3.3",
+  "arch_pkgrel": "6",
+  "arch_repo": "extra",
+  "description": "The Pantheon tasks",
+  "url": "https://github.com/elementary/tasks",
+  "upstream_repo": "elementary/tasks",
+  "upstream_url": "https://github.com/elementary/tasks",
+  "upstream_latest": "8.0.0",
+  "depends": [
+   "dconf",
+   "geoclue",
+   "geocode-glib-2",
+   "glib2",
+   "glibc",
+   "gtk4",
+   "hicolor-icon-theme",
+   "json-glib",
+   "libadwaita-1.so=0-64",
+   "libecal-2.0.so=3-64",
+   "libedataserver-1.2.so=28-64",
+   "libgee",
+   "libgranite-7.so=7-64",
+   "libical",
+   "libportal",
+   "libportal-gtk4",
+   "libshumate-1.0.so=1-64"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-terminal": {
+  "package": "pantheon-terminal",
+  "pkgbase": "pantheon-terminal",
+  "arch_version": "8.1.0",
+  "arch_pkgrel": "3",
+  "arch_repo": "extra",
+  "description": "The Pantheon Terminal Emulator",
+  "url": "https://github.com/elementary/terminal",
+  "upstream_repo": "elementary/terminal",
+  "upstream_url": "https://github.com/elementary/terminal",
+  "upstream_latest": "8.1.0",
+  "depends": [
+   "dconf",
+   "glib2",
+   "glibc",
+   "granite7",
+   "gtk4",
+   "libadwaita",
+   "libgee",
+   "pango",
+   "vte4"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-videos": {
+  "package": "pantheon-videos",
+  "pkgbase": "pantheon-videos",
+  "arch_version": "9.0.0",
+  "arch_pkgrel": "3",
+  "arch_repo": "extra",
+  "description": "The Pantheon Video Player",
+  "url": "https://github.com/elementary/videos",
+  "upstream_repo": "elementary/videos",
+  "upstream_url": "https://github.com/elementary/videos",
+  "upstream_latest": "9.0.0",
+  "depends": [
+   "dconf",
+   "elementary-icon-theme",
+   "gdk-pixbuf2",
+   "glib2",
+   "glibc",
+   "gst-plugins-base-libs",
+   "gstreamer",
+   "gtk-theme-elementary",
+   "gtk4",
+   "hicolor-icon-theme",
+   "libadwaita-1.so=0-64",
+   "libgee",
+   "libgranite-7.so=7-64",
+   "tumbler"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "pantheon-wayland": {
+  "package": "pantheon-wayland",
+  "pkgbase": "pantheon-wayland",
+  "arch_version": "1.1.0",
+  "arch_pkgrel": "1",
+  "arch_repo": "extra",
+  "description": "Wayland integration library to the Pantheon Desktop",
+  "url": "https://github.com/elementary/pantheon-wayland",
+  "upstream_repo": "elementary/pantheon-wayland",
+  "upstream_url": "https://github.com/elementary/pantheon-wayland",
+  "upstream_latest": "9.0.0",
+  "depends": [
+   "glib2",
+   "glibc",
+   "gtk4",
+   "wayland"
+  ],
+  "makedepends": [
+   "git",
+   "gobject-introspection",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "sound-theme-elementary": {
+  "package": "sound-theme-elementary",
+  "pkgbase": "sound-theme-elementary",
+  "arch_version": "1.1.0",
+  "arch_pkgrel": "5",
+  "arch_repo": "extra",
+  "description": "A set of system sounds for elementary OS",
+  "url": "https://github.com/elementary/sound-theme",
+  "upstream_repo": "elementary/sound-theme",
+  "upstream_url": "https://github.com/elementary/sound-theme",
+  "upstream_latest": "1.1.0",
+  "depends": [],
+  "makedepends": [
+   "git",
+   "meson"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "switchboard": {
+  "package": "switchboard",
+  "pkgbase": "switchboard",
+  "arch_version": "8.0.3",
+  "arch_pkgrel": "2",
+  "arch_repo": "extra",
+  "description": "The Pantheon Control Center",
+  "url": "https://github.com/elementary/switchboard",
+  "upstream_repo": "elementary/switchboard",
+  "upstream_url": "https://github.com/elementary/switchboard",
+  "upstream_latest": "9.0.0",
+  "depends": [
+   "dconf",
+   "glib2",
+   "glibc",
+   "gtk4",
+   "hicolor-icon-theme",
+   "libadwaita-1.so=0-64",
+   "libgee",
+   "libgranite-7.so=7-64"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "sassc",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "switchboard-plug-about": {
+  "package": "switchboard-plug-about",
+  "pkgbase": "switchboard-plug-about",
+  "arch_version": "8.2.3",
+  "arch_pkgrel": "4",
+  "arch_repo": "extra",
+  "description": "Switchboard About Plug",
+  "url": "https://github.com/elementary/switchboard-plug-about",
+  "upstream_repo": "elementary/settings-system",
+  "upstream_url": "https://github.com/elementary/settings-system",
+  "upstream_latest": "8.2.3",
+  "depends": [
+   "appstream",
+   "fwupd",
+   "glib2",
+   "glibc",
+   "gtk4",
+   "json-glib",
+   "libadwaita-1.so=0-64",
+   "libgee",
+   "libgranite-7.so=7-64",
+   "libgtop",
+   "libgudev",
+   "libsoup3",
+   "libswitchboard-3.so=0-64",
+   "pantheon-settings-daemon",
+   "polkit",
+   "udisks2"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "switchboard-plug-applications": {
+  "package": "switchboard-plug-applications",
+  "pkgbase": "switchboard-plug-applications",
+  "arch_version": "8.3.0",
+  "arch_pkgrel": "1",
+  "arch_repo": "extra",
+  "description": "Switchboard Applications Plug",
+  "url": "https://github.com/elementary/switchboard-plug-applications",
+  "upstream_repo": "elementary/settings-applications",
+  "upstream_url": "https://github.com/elementary/settings-applications",
+  "upstream_latest": "8.3.1",
+  "depends": [
+   "flatpak",
+   "glib2",
+   "glibc",
+   "gtk4",
+   "hicolor-icon-theme",
+   "libadwaita-1.so=0-64",
+   "libgee",
+   "libgranite-7.so=7-64",
+   "libswitchboard-3.so=0-64"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "switchboard-plug-bluetooth": {
+  "package": "switchboard-plug-bluetooth",
+  "pkgbase": "switchboard-plug-bluetooth",
+  "arch_version": "8.0.2",
+  "arch_pkgrel": "3",
+  "arch_repo": "extra",
+  "description": "Switchboard Bluetooth Plug",
+  "url": "https://github.com/elementary/switchboard-plug-bluetooth",
+  "upstream_repo": "elementary/settings-bluetooth",
+  "upstream_url": "https://github.com/elementary/settings-bluetooth",
+  "upstream_latest": "8.0.2",
+  "depends": [
+   "bluez",
+   "glib2",
+   "glibc",
+   "gtk4",
+   "libadwaita-1.so=0-64",
+   "libgee",
+   "libgranite-7.so=7-64",
+   "libswitchboard-3.so=0-64",
+   "pantheon-bluetooth-daemon"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "switchboard-plug-datetime": {
+  "package": "switchboard-plug-datetime",
+  "pkgbase": "switchboard-plug-datetime",
+  "arch_version": "8.1.0",
+  "arch_pkgrel": "2",
+  "arch_repo": "extra",
+  "description": "Switchboard Date & Time Plug",
+  "url": "https://github.com/elementary/switchboard-plug-datetime",
+  "upstream_repo": "elementary/settings-datetime",
+  "upstream_url": "https://github.com/elementary/settings-datetime",
+  "upstream_latest": "9.0.0",
+  "depends": [
+   "glib2",
+   "glibc",
+   "gtk4",
+   "libadwaita-1.so=0-64",
+   "libgee",
+   "libgranite-7.so=7-64",
+   "libical",
+   "libswitchboard-3.so=0-64"
+  ],
+  "makedepends": [
+   "cmake",
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "switchboard-plug-desktop": {
+  "package": "switchboard-plug-desktop",
+  "pkgbase": "switchboard-plug-desktop",
+  "arch_version": "8.3.0",
+  "arch_pkgrel": "3",
+  "arch_repo": "extra",
+  "description": "Switchboard Desktop Plug",
+  "url": "https://github.com/elementary/switchboard-plug-pantheon-shell",
+  "upstream_repo": "elementary/settings-desktop",
+  "upstream_url": "https://github.com/elementary/settings-desktop",
+  "upstream_latest": "9.0.0",
+  "depends": [
+   "gala",
+   "gdk-pixbuf2",
+   "glib2",
+   "glibc",
+   "gtk4",
+   "libgee",
+   "libgexiv2",
+   "libgranite-7.so=7-64",
+   "libswitchboard-3.so=0-64",
+   "pango",
+   "pantheon-settings-daemon",
+   "tumbler",
+   "wingpanel"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "ninja",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "switchboard-plug-display": {
+  "package": "switchboard-plug-display",
+  "pkgbase": "switchboard-plug-display",
+  "arch_version": "8.0.3",
+  "arch_pkgrel": "1",
+  "arch_repo": "extra",
+  "description": "Switchboard Display Plug",
+  "url": "https://github.com/elementary/switchboard-plug-display",
+  "upstream_repo": "elementary/settings-display",
+  "upstream_url": "https://github.com/elementary/settings-display",
+  "upstream_latest": "8.0.3",
+  "depends": [
+   "glib2",
+   "glibc",
+   "gtk4",
+   "libadwaita-1.so=0-64",
+   "libgee",
+   "libgranite-7.so=7-64",
+   "libswitchboard-3.so=0-64"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "switchboard-plug-keyboard": {
+  "package": "switchboard-plug-keyboard",
+  "pkgbase": "switchboard-plug-keyboard",
+  "arch_version": "8.1.1",
+  "arch_pkgrel": "2",
+  "arch_repo": "extra",
+  "description": "Switchboard Keyboard Plug",
+  "url": "https://github.com/elementary/switchboard-plug-keyboard",
+  "upstream_repo": "elementary/settings-keyboard",
+  "upstream_url": "https://github.com/elementary/settings-keyboard",
+  "upstream_latest": "9.1.0",
+  "depends": [
+   "dconf",
+   "gala",
+   "glib2",
+   "glibc",
+   "gtk4",
+   "ibus",
+   "libadwaita-1.so=0-64",
+   "libgee",
+   "libgranite-7.so=7-64",
+   "libibus",
+   "libswitchboard-3.so=0-64",
+   "libxml2",
+   "pantheon-settings-daemon"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "switchboard-plug-locale": {
+  "package": "switchboard-plug-locale",
+  "pkgbase": "switchboard-plug-locale",
+  "arch_version": "8.0.3",
+  "arch_pkgrel": "1",
+  "arch_repo": "extra",
+  "description": "Switchboard Locale Plug",
+  "url": "https://github.com/elementary/switchboard-plug-locale",
+  "upstream_repo": "elementary/settings-locale",
+  "upstream_url": "https://github.com/elementary/settings-locale",
+  "upstream_latest": "8.0.4",
+  "depends": [
+   "accountsservice",
+   "dconf",
+   "glib2",
+   "glibc",
+   "gnome-desktop-4",
+   "gtk4",
+   "libadwaita-1.so=0-64",
+   "libgee",
+   "libgranite-7.so=7-64",
+   "libibus",
+   "libswitchboard-3.so=0-64",
+   "polkit"
+  ],
+  "makedepends": [
+   "cmake",
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "switchboard-plug-mouse-touchpad": {
+  "package": "switchboard-plug-mouse-touchpad",
+  "pkgbase": "switchboard-plug-mouse-touchpad",
+  "arch_version": "8.1.0",
+  "arch_pkgrel": "1",
+  "arch_repo": "extra",
+  "description": "Switchboard Mouse & Touchpad Plug",
+  "url": "https://github.com/elementary/switchboard-plug-mouse-touchpad",
+  "upstream_repo": "elementary/settings-mouse-touchpad",
+  "upstream_url": "https://github.com/elementary/settings-mouse-touchpad",
+  "upstream_latest": "8.1.0",
+  "depends": [
+   "glib2",
+   "glibc",
+   "gtk4",
+   "libgee",
+   "libgranite-7.so=7-64",
+   "libswitchboard-3.so=0-64",
+   "libxml2"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "switchboard-plug-network": {
+  "package": "switchboard-plug-network",
+  "pkgbase": "switchboard-plug-network",
+  "arch_version": "8.2.0",
+  "arch_pkgrel": "2",
+  "arch_repo": "extra",
+  "description": "Switchboard Network Plug",
+  "url": "https://github.com/elementary/switchboard-plug-network",
+  "upstream_repo": "elementary/settings-network",
+  "upstream_url": "https://github.com/elementary/settings-network",
+  "upstream_latest": "8.2.0",
+  "depends": [
+   "glib2",
+   "glibc",
+   "gtk4",
+   "libadwaita-1.so=0-64",
+   "libgee",
+   "libgranite-7.so=7-64",
+   "libnm",
+   "libnma-gtk4",
+   "libswitchboard-3.so=0-64",
+   "networkmanager",
+   "nm-connection-editor",
+   "polkit"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "switchboard-plug-notifications": {
+  "package": "switchboard-plug-notifications",
+  "pkgbase": "switchboard-plug-notifications",
+  "arch_version": "8.0.1",
+  "arch_pkgrel": "2",
+  "arch_repo": "extra",
+  "description": "Switchboard Notifications Plug",
+  "url": "https://github.com/elementary/switchboard-plug-notifications",
+  "upstream_repo": "elementary/settings-notifications",
+  "upstream_url": "https://github.com/elementary/settings-notifications",
+  "upstream_latest": "8.0.1",
+  "depends": [
+   "glib2",
+   "glibc",
+   "gtk4",
+   "libadwaita-1.so=0-64",
+   "libgee",
+   "libgranite-7.so=7-64",
+   "libswitchboard-3.so=0-64",
+   "pantheon-notifications"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "switchboard-plug-online-accounts": {
+  "package": "switchboard-plug-online-accounts",
+  "pkgbase": "switchboard-plug-online-accounts",
+  "arch_version": "8.0.2",
+  "arch_pkgrel": "4",
+  "arch_repo": "extra",
+  "description": "Switchboard Online Accounts Plug",
+  "url": "https://github.com/elementary/switchboard-plug-onlineaccounts",
+  "upstream_repo": "elementary/settings-onlineaccounts",
+  "upstream_url": "https://github.com/elementary/settings-onlineaccounts",
+  "upstream_latest": "8.0.2",
+  "depends": [
+   "glib2",
+   "glibc",
+   "gtk4",
+   "hicolor-icon-theme",
+   "libadwaita-1.so=0-64",
+   "libcamel-1.2.so=68-64",
+   "libedataserver-1.2.so=28-64",
+   "libgee",
+   "libgranite-7.so=7-64",
+   "libswitchboard-3.so=0-64"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "switchboard-plug-parental-controls": {
+  "package": "switchboard-plug-parental-controls",
+  "pkgbase": "switchboard-plug-parental-controls",
+  "arch_version": "8.0.1",
+  "arch_pkgrel": "3",
+  "arch_repo": "extra",
+  "description": "Switchboard Parental Controls Plug",
+  "url": "https://github.com/elementary/switchboard-plug-parental-controls",
+  "upstream_repo": "elementary/settings-screentime-limits",
+  "upstream_url": "https://github.com/elementary/settings-screentime-limits",
+  "upstream_latest": "8.0.2",
+  "depends": [
+   "accountsservice",
+   "flatpak",
+   "glib2",
+   "glibc",
+   "gtk4",
+   "hicolor-icon-theme",
+   "libgee",
+   "libgranite-7.so=7-64",
+   "libmalcontent-0.so=0-64",
+   "libswitchboard-3.so=0-64",
+   "polkit"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "switchboard-plug-power": {
+  "package": "switchboard-plug-power",
+  "pkgbase": "switchboard-plug-power",
+  "arch_version": "8.1.0",
+  "arch_pkgrel": "2",
+  "arch_repo": "extra",
+  "description": "Switchboard Power Plug",
+  "url": "https://github.com/elementary/switchboard-plug-power",
+  "upstream_repo": "elementary/settings-power",
+  "upstream_url": "https://github.com/elementary/settings-power",
+  "upstream_latest": "9.0.0",
+  "depends": [
+   "dbus",
+   "glib2",
+   "glibc",
+   "gnome-settings-daemon",
+   "gtk4",
+   "libadwaita-1.so=0-64",
+   "libgee",
+   "libgranite-7.so=7-64",
+   "libswitchboard-3.so=0-64",
+   "pantheon-settings-daemon",
+   "polkit"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "switchboard-plug-printers": {
+  "package": "switchboard-plug-printers",
+  "pkgbase": "switchboard-plug-printers",
+  "arch_version": "8.0.2",
+  "arch_pkgrel": "2",
+  "arch_repo": "extra",
+  "description": "Switchboard Printers Plug",
+  "url": "https://github.com/elementary/switchboard-plug-printers",
+  "upstream_repo": "elementary/settings-printers",
+  "upstream_url": "https://github.com/elementary/settings-printers",
+  "upstream_latest": "8.0.2",
+  "depends": [
+   "cups-pk-helper",
+   "glib2",
+   "glibc",
+   "gtk4",
+   "libadwaita-1.so=0-64",
+   "libcups",
+   "libgee",
+   "libgranite-7.so=7-64",
+   "libswitchboard-3.so=0-64"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "switchboard-plug-security-privacy": {
+  "package": "switchboard-plug-security-privacy",
+  "pkgbase": "switchboard-plug-security-privacy",
+  "arch_version": "8.0.2",
+  "arch_pkgrel": "2",
+  "arch_repo": "extra",
+  "description": "Switchboard Security & Privacy Plug",
+  "url": "https://github.com/elementary/switchboard-plug-security-privacy",
+  "upstream_repo": "elementary/settings-security-privacy",
+  "upstream_url": "https://github.com/elementary/settings-security-privacy",
+  "upstream_latest": "8.0.3",
+  "depends": [
+   "bash",
+   "dconf",
+   "gala",
+   "glib2",
+   "glibc",
+   "gtk4",
+   "libgee",
+   "libgranite-7.so=7-64",
+   "libswitchboard-3.so=0-64",
+   "pantheon-settings-daemon",
+   "polkit",
+   "zeitgeist"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "switchboard-plug-sharing": {
+  "package": "switchboard-plug-sharing",
+  "pkgbase": "switchboard-plug-sharing",
+  "arch_version": "8.0.3",
+  "arch_pkgrel": "3",
+  "arch_repo": "extra",
+  "description": "Switchboard Sharing Plug",
+  "url": "https://github.com/elementary/switchboard-plug-sharing",
+  "upstream_repo": "elementary/settings-sharing",
+  "upstream_url": "https://github.com/elementary/settings-sharing",
+  "upstream_latest": "8.0.3",
+  "depends": [
+   "glib2",
+   "glibc",
+   "gnome-settings-daemon",
+   "gtk4",
+   "libadwaita",
+   "libgee",
+   "libgranite-7.so=7-64",
+   "libswitchboard-3.so=0-64",
+   "pantheon-bluetooth-daemon",
+   "rygel"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "switchboard-plug-sound": {
+  "package": "switchboard-plug-sound",
+  "pkgbase": "switchboard-plug-sound",
+  "arch_version": "8.0.3",
+  "arch_pkgrel": "2",
+  "arch_repo": "extra",
+  "description": "Switchboard Sound Plug",
+  "url": "https://github.com/elementary/switchboard-plug-sound",
+  "upstream_repo": "elementary/settings-sound",
+  "upstream_url": "https://github.com/elementary/settings-sound",
+  "upstream_latest": "8.0.3",
+  "depends": [
+   "dconf",
+   "glib2",
+   "glibc",
+   "gnome-settings-daemon",
+   "gtk4",
+   "libadwaita-1.so=0-64",
+   "libcanberra",
+   "libgee",
+   "libgranite-7.so=7-64",
+   "libpulse",
+   "libswitchboard-3.so=0-64"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "switchboard-plug-user-accounts": {
+  "package": "switchboard-plug-user-accounts",
+  "pkgbase": "switchboard-plug-user-accounts",
+  "arch_version": "8.0.1",
+  "arch_pkgrel": "4",
+  "arch_repo": "extra",
+  "description": "Switchboard User Accounts Plug",
+  "url": "https://github.com/elementary/switchboard-plug-useraccounts",
+  "upstream_repo": "elementary/settings-useraccounts",
+  "upstream_url": "https://github.com/elementary/settings-useraccounts",
+  "upstream_latest": "9.0.0",
+  "depends": [
+   "accountsservice",
+   "cairo",
+   "gdk-pixbuf2",
+   "glib2",
+   "glibc",
+   "gnome-desktop-4",
+   "granite7",
+   "gtk4",
+   "libadwaita",
+   "libgcc",
+   "libgee",
+   "libpwquality",
+   "polkit",
+   "switchboard"
+  ],
+  "makedepends": [
+   "git",
+   "gobject-introspection",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "switchboard-plug-wacom": {
+  "package": "switchboard-plug-wacom",
+  "pkgbase": "switchboard-plug-wacom",
+  "arch_version": "8.0.2",
+  "arch_pkgrel": "1",
+  "arch_repo": "extra",
+  "description": "Switchboard wacom Plug",
+  "url": "https://github.com/elementary/switchboard-plug-wacom",
+  "upstream_repo": "elementary/settings-wacom",
+  "upstream_url": "https://github.com/elementary/settings-wacom",
+  "upstream_latest": "9.0.0",
+  "depends": [
+   "cairo",
+   "glib2",
+   "glibc",
+   "gtk4",
+   "libadwaita-1.so=0-64",
+   "libgee",
+   "libgranite-7.so=7-64",
+   "libgudev-1.0.so=0-64",
+   "libswitchboard-3.so=0-64",
+   "libwacom",
+   "libx11",
+   "libxi"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "wingpanel": {
+  "package": "wingpanel",
+  "pkgbase": "wingpanel",
+  "arch_version": "8.0.4",
+  "arch_pkgrel": "5",
+  "arch_repo": "extra",
+  "description": "The Pantheon Top Panel",
+  "url": "https://github.com/elementary/wingpanel",
+  "upstream_repo": "elementary/wingpanel",
+  "upstream_url": "https://github.com/elementary/wingpanel",
+  "upstream_latest": "8.0.4",
+  "depends": [
+   "dconf",
+   "gala",
+   "glib2",
+   "glibc",
+   "granite7",
+   "gtk4",
+   "hicolor-icon-theme",
+   "libgee",
+   "libx11",
+   "mutter",
+   "wayland"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": true
+ },
+ "wingpanel-indicator-bluetooth": {
+  "package": "wingpanel-indicator-bluetooth",
+  "pkgbase": "wingpanel-indicator-bluetooth",
+  "arch_version": "8.0.0",
+  "arch_pkgrel": "3",
+  "arch_repo": "extra",
+  "description": "Wingpanel Bluetooth Indicator",
+  "url": "https://github.com/elementary/wingpanel-indicator-bluetooth",
+  "upstream_repo": "elementary/panel-bluetooth",
+  "upstream_url": "https://github.com/elementary/panel-bluetooth",
+  "upstream_latest": "8.0.0",
+  "depends": [
+   "bluez",
+   "glib2",
+   "glibc",
+   "granite7",
+   "gtk4",
+   "libgee",
+   "pantheon-bluetooth-daemon",
+   "wingpanel"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "wingpanel-indicator-datetime": {
+  "package": "wingpanel-indicator-datetime",
+  "pkgbase": "wingpanel-indicator-datetime",
+  "arch_version": "2.4.2",
+  "arch_pkgrel": "4",
+  "arch_repo": "extra",
+  "description": "Date & Time indicator for Wingpanel",
+  "url": "https://github.com/elementary/wingpanel-indicator-datetime",
+  "upstream_repo": "elementary/panel-datetime",
+  "upstream_url": "https://github.com/elementary/panel-datetime",
+  "upstream_latest": "2.4.2",
+  "depends": [
+   "dconf",
+   "evolution-data-server",
+   "glib2",
+   "glibc",
+   "granite7",
+   "gtk4",
+   "libadwaita",
+   "libgee",
+   "libical",
+   "wingpanel"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "wingpanel-indicator-keyboard": {
+  "package": "wingpanel-indicator-keyboard",
+  "pkgbase": "wingpanel-indicator-keyboard",
+  "arch_version": "2.4.2",
+  "arch_pkgrel": "4",
+  "arch_repo": "extra",
+  "description": "Wingpanel Keyboard Indicator",
+  "url": "https://github.com/elementary/wingpanel-indicator-keyboard",
+  "upstream_repo": "elementary/panel-keyboard",
+  "upstream_url": "https://github.com/elementary/panel-keyboard",
+  "upstream_latest": "2.4.2",
+  "depends": [
+   "dconf",
+   "glib2",
+   "glibc",
+   "granite7",
+   "gtk4",
+   "libibus",
+   "libxml2",
+   "wingpanel"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "wingpanel-indicator-network": {
+  "package": "wingpanel-indicator-network",
+  "pkgbase": "wingpanel-indicator-network",
+  "arch_version": "8.0.1",
+  "arch_pkgrel": "3",
+  "arch_repo": "extra",
+  "description": "Wingpanel Network Indicator",
+  "url": "https://launchpad.net/wingpanel-indicator-network",
+  "upstream_repo": "elementary/panel-network",
+  "upstream_url": "https://github.com/elementary/panel-network",
+  "upstream_latest": "8.0.1",
+  "depends": [
+   "glib2",
+   "glibc",
+   "granite7",
+   "gtk4",
+   "libnm",
+   "libnma-gtk4",
+   "networkmanager",
+   "polkit",
+   "wingpanel"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "wingpanel-indicator-nightlight": {
+  "package": "wingpanel-indicator-nightlight",
+  "pkgbase": "wingpanel-indicator-nightlight",
+  "arch_version": "2.1.3",
+  "arch_pkgrel": "4",
+  "arch_repo": "extra",
+  "description": "Wingpanel Nightlight Indicator",
+  "url": "https://github.com/elementary/wingpanel-indicator-nightlight",
+  "upstream_repo": "elementary/panel-nightlight",
+  "upstream_url": "https://github.com/elementary/panel-nightlight",
+  "upstream_latest": "2.1.3",
+  "depends": [
+   "glib2",
+   "glibc",
+   "gnome-settings-daemon",
+   "granite7",
+   "gtk4",
+   "wingpanel"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "wingpanel-indicator-notifications": {
+  "package": "wingpanel-indicator-notifications",
+  "pkgbase": "wingpanel-indicator-notifications",
+  "arch_version": "7.1.1",
+  "arch_pkgrel": "3",
+  "arch_repo": "extra",
+  "description": "Notifications indicator for Wingpanel",
+  "url": "https://github.com/elementary/wingpanel-indicator-notifications",
+  "upstream_repo": "elementary/panel-notifications",
+  "upstream_url": "https://github.com/elementary/panel-notifications",
+  "upstream_latest": "7.1.1",
+  "depends": [
+   "dconf",
+   "gdk-pixbuf2",
+   "glib2",
+   "glibc",
+   "granite7",
+   "gtk4",
+   "libadwaita",
+   "libgee",
+   "pantheon-notifications",
+   "wingpanel"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "wingpanel-indicator-power": {
+  "package": "wingpanel-indicator-power",
+  "pkgbase": "wingpanel-indicator-power",
+  "arch_version": "8.0.2",
+  "arch_pkgrel": "3",
+  "arch_repo": "extra",
+  "description": "Wingpanel Power Indicator",
+  "url": "https://github.com/elementary/wingpanel-indicator-power",
+  "upstream_repo": "elementary/panel-power",
+  "upstream_url": "https://github.com/elementary/panel-power",
+  "upstream_latest": "8.0.2",
+  "depends": [
+   "dconf",
+   "glib2",
+   "glibc",
+   "granite7",
+   "gtk4",
+   "libgee",
+   "libnotify",
+   "systemd-libs",
+   "wingpanel"
+  ],
+  "makedepends": [
+   "git",
+   "libgtop",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "wingpanel-indicator-sound": {
+  "package": "wingpanel-indicator-sound",
+  "pkgbase": "wingpanel-indicator-sound",
+  "arch_version": "8.0.3",
+  "arch_pkgrel": "3",
+  "arch_repo": "extra",
+  "description": "Wingpanel Sound Indicator",
+  "url": "https://github.com/elementary/wingpanel-indicator-sound",
+  "upstream_repo": "elementary/panel-sound",
+  "upstream_url": "https://github.com/elementary/panel-sound",
+  "upstream_latest": "8.0.3",
+  "depends": [
+   "dconf",
+   "gdk-pixbuf2",
+   "glib2",
+   "glibc",
+   "gnome-settings-daemon",
+   "granite7",
+   "gtk4",
+   "libcanberra",
+   "libgee",
+   "libnotify",
+   "libpulse",
+   "wingpanel"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ },
+ "xdg-desktop-portal-pantheon": {
+  "package": "xdg-desktop-portal-pantheon",
+  "pkgbase": "xdg-desktop-portal-pantheon",
+  "arch_version": "8.2.0",
+  "arch_pkgrel": "1",
+  "arch_repo": "extra",
+  "description": "Backend implementation for xdg-desktop-portal on Pantheon",
+  "url": "https://github.com/elementary/portals",
+  "upstream_repo": "elementary/portals",
+  "upstream_url": "https://github.com/elementary/portals",
+  "upstream_latest": "9.0.0",
+  "depends": [
+   "accountsservice",
+   "dconf",
+   "glib2",
+   "glibc",
+   "granite7",
+   "gtk4",
+   "libadwaita",
+   "libgee",
+   "libx11",
+   "pango",
+   "pantheon-wayland",
+   "xdg-desktop-portal"
+  ],
+  "makedepends": [
+   "git",
+   "meson",
+   "vala"
+  ],
+  "groups": [
+   "pantheon"
+  ],
+  "arch_patched": false
+ }
+}

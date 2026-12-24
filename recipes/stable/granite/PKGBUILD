@@ -1,0 +1,43 @@
+# Maintainer: Maxime Gauduin <alucryd@archlinux.org>
+# Contributor: Ner0 <darkelfdarkelf666@yahoo.co.uk>
+
+pkgname=granite
+pkgver=6.2.0
+pkgrel=3
+epoch=1
+pkgdesc='Library that extends GTK'
+arch=(x86_64)
+url=https://github.com/elementary/granite
+license=(LGPL-3.0-or-later)
+groups=(pantheon)
+depends=(
+  cairo
+  gdk-pixbuf2
+  glib2
+  glibc
+  gsettings-desktop-schemas
+  gtk3
+  hicolor-icon-theme
+  libgee
+  pango
+)
+makedepends=(
+  git
+  gobject-introspection
+  meson
+  vala
+)
+provides=(libgranite.so)
+source=(git+https://github.com/elementary/granite.git#tag=${pkgver})
+b2sums=('84df5efa9643f62966935e4cc213edd520b212087ea92c2a2a26f86c61941a2be436c107b79ae4ba5416310c5cca758524cd33eb449d484aadbc0cc216fe8722')
+
+build() {
+  arch-meson granite build
+  ninja -C build
+}
+
+package() {
+  DESTDIR="${pkgdir}" ninja -C build install
+}
+
+# vim: ts=2 sw=2 et:

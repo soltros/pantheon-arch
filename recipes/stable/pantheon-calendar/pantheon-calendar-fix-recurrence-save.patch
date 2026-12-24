@@ -1,0 +1,25 @@
+From 7456065ad9f4331911210f2d53e9e556504aae24 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ball=C3=B3=20Gy=C3=B6rgy?= <ballogyor@gmail.com>
+Date: Sun, 8 Nov 2026 19:59:51 +0100
+Subject: [PATCH] Fix saving recurring events
+
+Initialize the recurrence object without parsing an empty string,
+which results in a NULL object and prevents recurrence rules from
+being saved.
+---
+ src/EventEdition/RepeatPanel.vala | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/EventEdition/RepeatPanel.vala b/src/EventEdition/RepeatPanel.vala
+index a9152a0ee..9f8c2fae9 100644
+--- a/src/EventEdition/RepeatPanel.vala
++++ b/src/EventEdition/RepeatPanel.vala
+@@ -654,7 +654,7 @@ public class Maya.View.EventEdition.RepeatPanel : Granite.Bin {
+         // Add the rrule
+         var property = new ICal.Property (ICal.PropertyKind.RRULE_PROPERTY);
+ 
+-        var rrule = new ICal.Recurrence.from_string ("");
++        var rrule = new ICal.Recurrence ();
+         switch (repeat_combobox.active) {
+             case 1:
+                 rrule.set_freq (ICal.RecurrenceFrequency.WEEKLY_RECURRENCE);

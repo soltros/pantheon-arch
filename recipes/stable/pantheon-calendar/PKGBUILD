@@ -1,0 +1,78 @@
+# Maintainer: Maxime Gauduin <alucryd@archlinux.org>
+
+pkgname=pantheon-calendar
+pkgver=9.0.0
+pkgrel=1
+pkgdesc='The Pantheon Calendar'
+arch=(x86_64)
+url=https://github.com/elementary/calendar
+license=(GPL-3.0-only)
+groups=(pantheon)
+depends=(
+  dconf
+  evolution-data-server
+  folks
+  geocode-glib-2
+  glib2
+  glibc
+  gtk4
+  hicolor-icon-theme
+  libfolks.so
+  libgee
+  granite7
+  libadwaita
+  libedataserverui4
+  geoclue
+  libical
+  libportal
+  libportal-gtk4
+  libshumate
+)
+makedepends=(
+  git
+  meson
+  vala
+)
+source=(
+  pantheon-calendar::git+https://github.com/elementary/calendar.git#tag=${pkgver}
+  pantheon-calendar-fix-reminder-parsing.patch
+  pantheon-calendar-fix-recurrence-save.patch
+)
+b2sums=('8e849a0c34fbbb79afd7449802cfc056384c881b7cbad27c4e125fd7d8a157b0fa86eaf8f0feefe18b45c0915abf5bf5fa024f31f3c5c8d05d5ddf062f4d3fb9'
+        '227190740a954a620ce8938aa36ef54874879ad1a64d723177aea24c1cec6b2f60443a4ed8fd2016e3d35956ef68764bee0ccaec659f3f4eb2afabe0d6db89c4'
+        'bb95d8b2c309365465ec8d2b9514d10c74432854ab0c5fcdaa89e2f43ee8fd2432975add4230fe70fb52bafe9667cedc20e3d36eb92d9f4d63e70dca9bf6f10e')
+
+prepare() {
+  cd pantheon-calendar
+
+  # Fix recurring event start date when editing
+  # https://github.com/elementary/calendar/pull/981
+  git cherry-pick -n 18779161ecb5bafb0a45d2b28fd31600bb08c7c8
+
+  # Fix duplicate events in month view
+  # https://github.com/elementary/calendar/pull/980
+  git cherry-pick -n 5b8eb3c40dbe1856b19c536c6e09886f618901cb
+
+  # Fix duplicate events in agenda view
+  # https://github.com/elementary/calendar/pull/979
+  git cherry-pick -n 9c9136ead315e61715fdbe44fd8de24ff538cda9
+
+  # Fix reminder duration parsing
+  # https://github.com/elementary/calendar/pull/974
+  git apply -3 ../pantheon-calendar-fix-reminder-parsing.patch
+
+  # Fix saving recurring events
+  # https://github.com/elementary/calendar/pull/976
+  git apply -3 ../pantheon-calendar-fix-recurrence-save.patch
+}
+
+build() {
+  arch-meson pantheon-calendar build
+  meson compile -C build
+}
+
+package() {
+  meson install -C build --destdir "${pkgdir}"
+}
+
+# vim: ts=2 sw=2 et:
